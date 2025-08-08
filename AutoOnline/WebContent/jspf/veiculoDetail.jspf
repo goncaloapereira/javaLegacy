@@ -1,0 +1,19 @@
+		<h2><fmt:message bundle="${content}" key="vd.veiculo" /> </h2>
+        <div class="corpo_coluna">
+			Matrícula <!-- <fmt:message bundle="${content}" key="vd.matricula" /> -->
+			<br/>
+			<span class="label"><%=pedido.getMatricula() %></span>
+		</div>
+        <br class="break"/>
+        <br/>
+        <div class="corpo_coluna">
+        	Marca <!-- <fmt:message bundle="${content}" key="vd.marca" /> -->
+            <br/>
+            <span class="label"><%=pedido.getMarca() %></span>
+        </div>
+        <div class="corpo_coluna">
+        	Nº Quadro <!-- <fmt:message bundle="${content}" key="vd.quadro" /> -->
+            <br/>
+            <span class="label"><%=pedido.getNumQuadro() %></span>
+        </div>
+		<br class="break"/><br/>

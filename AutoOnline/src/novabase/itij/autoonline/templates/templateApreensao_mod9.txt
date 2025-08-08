@@ -1,0 +1,20 @@
+<!-- -------------------------------------------- BEGIN TEMPLATE ---------------------------------------------- -->
+<div style="height:600px;">
+	<div style="position:fixed; top:10px; left:30px;">
+		<img width="520" src="http://localhost/AutoOnline/includes/images/Modelo9.png" />
+	</div>
+	<div style="position:fixed; top:297px; left:102px;"><p>#NOME</p></div>
+	<div style="position:fixed; top:324px; left:102px;"><p>#MORADA</p></div>
+	<!--div style="position:fixed; top:340px; left:120px;"><p>#LOCALIDADE</p></div-->
+	<div style="position:fixed; top:340px; left:343px;"><p>#CODPOSTAL4</p></div>
+	<div style="position:fixed; top:340px; left:390px;"><p>#CODPOSTAL3</p></div>
+	<div style="position:fixed; top:340px; left:430px;"><p>#LOCALIDADE</p></div>
+	<div style="position:fixed; top:356px; left:320px;"><p>#NIF</p></div>
+	<div style="position:fixed; top:393px; left:102px;"><p>#ANO</p></div>
+	<div style="position:fixed; top:393px; left:145px;"><p>#MES</p></div>
+	<div style="position:fixed; top:393px; left:175px;"><p>#DIA</p></div>
+	<div style="position:fixed; top:436px; left:102px;"><p>#MATRICULA</p></div>
+	<div style="position:fixed; top:436px; left:350px;"><p>#MARCA</p></div>
+	<div style="position:fixed; top:480px; left:120px;"><p>#NUMQUADRO</p></div>
+</div>
+<!-- -------------------------------------------- END TEMPLATE ---------------------------------------------- -->

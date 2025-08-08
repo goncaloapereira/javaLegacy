@@ -1,0 +1,886 @@
+<?xml version="1.0" encoding="utf-8"?>
+<data-map xmlns="http://cayenne.apache.org/schema/3.0/modelMap"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://cayenne.apache.org/schema/3.0/modelMap http://cayenne.apache.org/schema/3.0/modelMap.xsd"
+  project-version="3.0.0.1">
+	<property name="defaultPackage" value="novabase.itij.autoonline.data"/>
+	<procedure name="Limpa_Bd_Pck.por_num_pedido">
+		<procedure-parameter name="p_num_pedido" type="VARCHAR" length="15" direction="in"/>
+	</procedure>
+	<procedure name="distribuicao_pedidos_pck.atribui_conservatoria">
+		<procedure-parameter name="codigo_conservatoria" type="VARCHAR" length="7" direction="out"/>
+		<procedure-parameter name="p_num_pedido" type="VARCHAR" length="15" direction="in"/>
+	</procedure>
+	<db-entity name="CHAVE_ACESSO">
+		<db-attribute name="ACTIVA" type="VARCHAR" isMandatory="true" length="1"/>
+		<db-attribute name="ALTERADO_EM" type="TIMESTAMP" isMandatory="true" length="7"/>
+		<db-attribute name="ALTERADO_POR" type="VARCHAR" isMandatory="true" length="40"/>
+		<db-attribute name="CHAVE" type="VARCHAR" isMandatory="true" length="50"/>
+		<db-attribute name="CRIADO_EM" type="TIMESTAMP" isMandatory="true" length="7"/>
+		<db-attribute name="CRIADO_POR" type="VARCHAR" isMandatory="true" length="40"/>
+		<db-attribute name="DATA_FINAL" type="TIMESTAMP" isMandatory="true" length="7"/>
+		<db-attribute name="DATA_INICIAL" type="TIMESTAMP" isMandatory="true" length="7"/>
+		<db-attribute name="ID" type="INTEGER" isPrimaryKey="true" isMandatory="true" length="22"/>
+		<db-attribute name="NUM_PEDIDO" type="VARCHAR" isMandatory="true" length="15"/>
+		<db-key-generator>
+			<db-generator-type>ORACLE</db-generator-type>
+			<db-generator-name>ID_CHAVE_ACESSO</db-generator-name>
+			<db-key-cache-size>1</db-key-cache-size>
+		</db-key-generator>
+	</db-entity>
+	<db-entity name="CODIGOS">
+		<db-attribute name="ALTERADO_EM" type="TIMESTAMP" isMandatory="true" length="7"/>
+		<db-attribute name="ALTERADO_POR" type="VARCHAR" isMandatory="true" length="40"/>
+		<db-attribute name="CODIGO" type="INTEGER" isMandatory="true" length="22"/>
+		<db-attribute name="CRIADO_EM" type="TIMESTAMP" isMandatory="true" length="7"/>
+		<db-attribute name="CRIADO_POR" type="VARCHAR" isMandatory="true" length="40"/>
+		<db-attribute name="DESCRICAO" type="VARCHAR" isMandatory="true" length="50"/>
+		<db-attribute name="ESTADO" type="VARCHAR" isMandatory="true" length="2"/>
+		<db-attribute name="ID" type="INTEGER" isPrimaryKey="true" isMandatory="true" length="22"/>
+		<db-attribute name="ORDEM" type="INTEGER" isMandatory="true" length="22"/>
+		<db-attribute name="TIPO" type="VARCHAR" isMandatory="true" length="2"/>
+	</db-entity>
+	<db-entity name="CONSERVATORIA">
+		<db-attribute name="ALTERADO_EM" type="TIMESTAMP" length="7"/>
+		<db-attribute name="ALTERADO_POR" type="VARCHAR" length="40"/>
+		<db-attribute name="ARQUIVO" type="INTEGER" length="1"/>
+		<db-attribute name="CODIGO" type="VARCHAR" isMandatory="true" length="40"/>
+		<db-attribute name="CRIADO_EM" type="TIMESTAMP" length="7"/>
+		<db-attribute name="CRIADO_POR" type="VARCHAR" length="40"/>
+		<db-attribute name="EMAIL" type="VARCHAR" length="50"/>
+		<db-attribute name="ESTADO" type="VARCHAR" length="1"/>
+		<db-attribute name="ID" type="INTEGER" isPrimaryKey="true" isMandatory="true" length="22"/>
+		<db-attribute name="MORADA" type="VARCHAR" length="300"/>
+		<db-attribute name="NIF" type="VARCHAR" length="9"/>
+		<db-attribute name="NOME" type="VARCHAR" isMandatory="true" length="160"/>
+		<db-attribute name="ORDENACAO" type="VARCHAR" length="50"/>
+		<db-key-generator>
+			<db-generator-type>ORACLE</db-generator-type>
+			<db-generator-name>ID_CONSERVATORIA</db-generator-name>
+			<db-key-cache-size>1</db-key-cache-size>
+		</db-key-generator>
+	</db-entity>
+	<db-entity name="CONTEUDO">
+		<db-attribute name="ALTERADO_EM" type="TIMESTAMP"/>
+		<db-attribute name="ALTERADO_POR" type="VARCHAR" length="40"/>
+		<db-attribute name="CORPO_CONTEUDO" type="VARCHAR" length="512"/>
+		<db-attribute name="CRIADO_EM" type="TIMESTAMP"/>
+		<db-attribute name="CRIADO_POR" type="VARCHAR" length="40"/>
+		<db-attribute name="DATA_FINAL_VALIDADE" type="TIMESTAMP"/>
+		<db-attribute name="DATA_INICIAL_VALIDADE" type="TIMESTAMP"/>
+		<db-attribute name="ESTADO" type="VARCHAR" length="1"/>
+		<db-attribute name="ID" type="INTEGER" isPrimaryKey="true" isMandatory="true" length="22"/>
+		<db-attribute name="IDIOMA" type="VARCHAR" length="10"/>
+		<db-attribute name="ID_FILENET" type="VARCHAR" length="100"/>
+		<db-attribute name="NOME_DOCUMENTO" type="VARCHAR" length="100"/>
+		<db-attribute name="TIPO_CONTEUDO" type="VARCHAR" isMandatory="true" length="2"/>
+		<db-attribute name="TIPO_DOCUMENTO" type="VARCHAR" length="10"/>
+		<db-attribute name="TITULO" type="VARCHAR" length="160"/>
+		<db-attribute name="VALIDADE" type="VARCHAR" length="1"/>
+		<db-key-generator>
+			<db-generator-type>ORACLE</db-generator-type>
+			<db-generator-name>ID_CONTEUDO</db-generator-name>
+			<db-key-cache-size>1</db-key-cache-size>
+		</db-key-generator>
+	</db-entity>
+	<db-entity name="DISTRIBUICAO">
+		<db-attribute name="COD_CONSERVATORIA" type="VARCHAR" isMandatory="true" length="40"/>
+		<db-attribute name="CRIADO_EM" type="TIMESTAMP"/>
+		<db-attribute name="CRIADO_POR" type="VARCHAR" length="40"/>
+		<db-attribute name="ID" type="INTEGER" isPrimaryKey="true" isMandatory="true" length="22"/>
+		<db-attribute name="N_PEDIDOS_DIST" type="INTEGER" length="9"/>
+		<db-attribute name="PERCENTAGEM" type="DECIMAL" isMandatory="true" length="22"/>
+		<db-attribute name="TIPO_PEDIDO" type="VARCHAR" isMandatory="true" length="10"/>
+		<db-key-generator>
+			<db-generator-type>ORACLE</db-generator-type>
+			<db-generator-name>ID_DISTRIBUICAO</db-generator-name>
+			<db-key-cache-size>1</db-key-cache-size>
+		</db-key-generator>
+	</db-entity>
+	<db-entity name="DISTRIBUICAO_HELP">
+		<db-attribute name="DATA_DIST" type="VARCHAR" isPrimaryKey="true" isMandatory="true" length="10"/>
+		<db-attribute name="FREQ_DIST" type="INTEGER" length="22"/>
+	</db-entity>
+	<db-entity name="DISTRIBUICAO_PRIORIDADE">
+		<db-attribute name="ID" type="INTEGER" isPrimaryKey="true" isMandatory="true" length="22"/>
+		<db-attribute name="RESULTADO" type="VARCHAR" isMandatory="true" length="10"/>
+		<db-attribute name="TIPO_PEDIDO_1" type="VARCHAR" isMandatory="true" length="10"/>
+		<db-attribute name="TIPO_PEDIDO_2" type="VARCHAR" isMandatory="true" length="10"/>
+	</db-entity>
+	<db-entity name="FERIADOS">
+		<db-attribute name="ALTERADO_EM" type="TIMESTAMP" isMandatory="true" length="7"/>
+		<db-attribute name="ALTERADO_POR" type="VARCHAR" isMandatory="true" length="40"/>
+		<db-attribute name="COD_CONSERVATORIA" type="VARCHAR" length="40"/>
+		<db-attribute name="CRIADO_EM" type="TIMESTAMP" isMandatory="true" length="7"/>
+		<db-attribute name="CRIADO_POR" type="VARCHAR" isMandatory="true" length="40"/>
+		<db-attribute name="FERIADO" type="VARCHAR" isMandatory="true" length="10"/>
+		<db-attribute name="ID" type="INTEGER" isPrimaryKey="true" isMandatory="true" length="22"/>
+		<db-attribute name="MOTIVO" type="CLOB" length="4000"/>
+		<db-attribute name="TIPO_FERIADO" type="VARCHAR" isMandatory="true" length="1"/>
+		<db-key-generator>
+			<db-generator-type>ORACLE</db-generator-type>
+			<db-generator-name>ID_FERIADOS</db-generator-name>
+		</db-key-generator>
+	</db-entity>
+	<db-entity name="TB_CODIGOS_POSTAIS">
+		<db-attribute name="ART_COD" type="VARCHAR" length="25"/>
+		<db-attribute name="ART_DESIGN" type="VARCHAR" length="150"/>
+		<db-attribute name="ART_LOCAL" type="VARCHAR" length="150"/>
+		<db-attribute name="ART_TIPO" type="VARCHAR" length="25"/>
+		<db-attribute name="ART_TITULO" type="VARCHAR" length="25"/>
+		<db-attribute name="CC" type="VARCHAR" length="2"/>
+		<db-attribute name="CLIENTE" type="VARCHAR" length="150"/>
+		<db-attribute name="CP3" type="VARCHAR" length="3"/>
+		<db-attribute name="CP4" type="VARCHAR" length="4"/>
+		<db-attribute name="CPALF" type="VARCHAR" length="200"/>
+		<db-attribute name="DD" type="VARCHAR" length="2"/>
+		<db-attribute name="ID_PK" type="INTEGER" isPrimaryKey="true" isMandatory="true" length="22"/>
+		<db-attribute name="LLLL" type="VARCHAR" length="5"/>
+		<db-attribute name="LOCALIDADE" type="VARCHAR" length="150"/>
+		<db-attribute name="PORTA" type="VARCHAR" length="150"/>
+		<db-attribute name="PRI_PRE" type="VARCHAR" length="25"/>
+		<db-attribute name="SEG_PREP" type="VARCHAR" length="50"/>
+		<db-attribute name="TROCO" type="VARCHAR" length="150"/>
+		<db-key-generator>
+			<db-generator-type>ORACLE</db-generator-type>
+			<db-generator-name>ID_TB_CODIGOS_POSTAIS</db-generator-name>
+			<db-key-cache-size>1</db-key-cache-size>
+		</db-key-generator>
+	</db-entity>
+	<db-entity name="UTILIZADORES">
+		<db-attribute name="ALTERADO_EM" type="TIMESTAMP" isMandatory="true" length="7"/>
+		<db-attribute name="ALTERADO_POR" type="VARCHAR" isMandatory="true" length="40"/>
+		<db-attribute name="COD_CONSERVATORIA" type="VARCHAR" length="40"/>
+		<db-attribute name="CRIADO_EM" type="TIMESTAMP" isMandatory="true" length="7"/>
+		<db-attribute name="CRIADO_POR" type="VARCHAR" isMandatory="true" length="40"/>
+		<db-attribute name="EMAIL" type="VARCHAR" length="50"/>
+		<db-attribute name="ESTADO" type="VARCHAR" isMandatory="true" length="1"/>
+		<db-attribute name="ID" type="INTEGER" isPrimaryKey="true" isMandatory="true" length="22"/>
+		<db-attribute name="LOGIN" type="VARCHAR" isMandatory="true" length="40"/>
+		<db-attribute name="NOME" type="VARCHAR" isMandatory="true" length="160"/>
+		<db-attribute name="PASSWORD" type="VARCHAR" isMandatory="true" length="100"/>
+		<db-attribute name="PERFIL" type="VARCHAR" length="2"/>
+		<db-attribute name="ULTIMO_ACESSO_EM" type="TIMESTAMP" length="7"/>
+		<db-key-generator>
+			<db-generator-type>ORACLE</db-generator-type>
+			<db-generator-name>ID_UTILIZADORES</db-generator-name>
+			<db-key-cache-size>1</db-key-cache-size>
+		</db-key-generator>
+	</db-entity>
+	<db-entity name="VO_CENTRO_ARBITRAL">
+		<db-attribute name="ALTERADO_EM" type="TIMESTAMP" isMandatory="true" length="7"/>
+		<db-attribute name="ALTERADO_POR" type="VARCHAR" isMandatory="true" length="40"/>
+		<db-attribute name="CRIADO_EM" type="TIMESTAMP" isMandatory="true" length="7"/>
+		<db-attribute name="CRIADO_POR" type="VARCHAR" isMandatory="true" length="40"/>
+		<db-attribute name="ID" type="INTEGER" isPrimaryKey="true" isMandatory="true" length="22"/>
+		<db-attribute name="NUM_PEDIDO" type="VARCHAR" isMandatory="true" length="15"/>
+		<db-attribute name="SUJ_ACTIVO" type="VARCHAR" length="1"/>
+		<db-attribute name="SUJ_PASSIVO" type="VARCHAR" length="1"/>
+		<db-key-generator>
+			<db-generator-type>ORACLE</db-generator-type>
+			<db-generator-name>ID_VO_CENTRO_ARBITRAL</db-generator-name>
+			<db-key-cache-size>1</db-key-cache-size>
+		</db-key-generator>
+	</db-entity>
+	<db-entity name="VO_CERTIFICADOS">
+		<db-attribute name="ALTERADO_EM" type="TIMESTAMP" isMandatory="true" length="7"/>
+		<db-attribute name="ALTERADO_POR" type="VARCHAR" isMandatory="true" length="40"/>
+		<db-attribute name="CODIGO_POSTAL3" type="VARCHAR" length="3"/>
+		<db-attribute name="CODIGO_POSTAL4" type="VARCHAR" length="4"/>
+		<db-attribute name="CRIADO_EM" type="TIMESTAMP" isMandatory="true" length="7"/>
+		<db-attribute name="CRIADO_POR" type="VARCHAR" isMandatory="true" length="40"/>
+		<db-attribute name="EMAIL" type="VARCHAR" length="50"/>
+		<db-attribute name="ESTADO" type="VARCHAR" isMandatory="true" length="1"/>
+		<db-attribute name="ID" type="INTEGER" isPrimaryKey="true" isMandatory="true" length="22"/>
+		<db-attribute name="LOCALIDADE" type="VARCHAR" length="60"/>
+		<db-attribute name="MORADA" type="VARCHAR" length="240"/>
+		<db-attribute name="NOME" type="VARCHAR" length="160"/>
+		<db-attribute name="NUM_DOCUMENTO" type="VARCHAR" length="15"/>
+		<db-attribute name="NUM_SERIE" type="VARCHAR" isMandatory="true" length="50"/>
+		<db-attribute name="TIPO" type="VARCHAR" isMandatory="true" length="2"/>
+		<db-key-generator>
+			<db-generator-type>ORACLE</db-generator-type>
+			<db-generator-name>ID_VO_CERTIFICADOS</db-generator-name>
+			<db-key-cache-size>1</db-key-cache-size>
+		</db-key-generator>
+	</db-entity>
+	<db-entity name="VO_DOCUMENTOS">
+		<db-attribute name="ALTERADO_EM" type="TIMESTAMP" isMandatory="true" length="7"/>
+		<db-attribute name="ALTERADO_POR" type="VARCHAR" isMandatory="true" length="40"/>
+		<db-attribute name="CAMINHO" type="VARCHAR" isMandatory="true" length="100"/>
+		<db-attribute name="CRIADO_EM" type="TIMESTAMP" isMandatory="true" length="7"/>
+		<db-attribute name="CRIADO_POR" type="VARCHAR" isMandatory="true" length="40"/>
+		<db-attribute name="ESTADO" type="VARCHAR" isMandatory="true" length="15"/>
+		<db-attribute name="ID" type="INTEGER" isPrimaryKey="true" isMandatory="true" length="22"/>
+		<db-attribute name="ID_FILENET" type="VARCHAR" length="100"/>
+		<db-attribute name="NOME" type="VARCHAR" isMandatory="true" length="50"/>
+		<db-attribute name="NUM_PEDIDO" type="VARCHAR" length="15"/>
+		<db-key-generator>
+			<db-generator-type>ORACLE</db-generator-type>
+			<db-generator-name>ID_VO_DOCUMENTOS</db-generator-name>
+			<db-key-cache-size>1</db-key-cache-size>
+		</db-key-generator>
+	</db-entity>
+	<db-entity name="VO_EMISSAO_FACTURA">
+		<db-attribute name="COD_POSTAL3" type="VARCHAR" length="3"/>
+		<db-attribute name="COD_POSTAL4" type="VARCHAR" isMandatory="true" length="4"/>
+		<db-attribute name="ID" type="INTEGER" isPrimaryKey="true" isMandatory="true" length="22"/>
+		<db-attribute name="LOCALIDADE_POSTAL" type="VARCHAR" length="35"/>
+		<db-attribute name="MORADA" type="VARCHAR" isMandatory="true" length="60"/>
+		<db-attribute name="NIF" type="INTEGER" isMandatory="true" length="22"/>
+		<db-attribute name="NOME" type="VARCHAR" isMandatory="true" length="160"/>
+		<db-attribute name="NUM_PEDIDO_FK" type="VARCHAR" isMandatory="true" length="15"/>
+		<db-key-generator>
+			<db-generator-type>ORACLE</db-generator-type>
+			<db-generator-name>ID_VO_EMISSAO_FACTURA</db-generator-name>
+			<db-key-cache-size>1</db-key-cache-size>
+		</db-key-generator>
+	</db-entity>
+	<db-entity name="VO_HISTORICO_ESTADO">
+		<db-attribute name="ALTERADO_EM" type="TIMESTAMP" isMandatory="true" length="7"/>
+		<db-attribute name="ALTERADO_POR" type="VARCHAR" isMandatory="true" length="40"/>
+		<db-attribute name="CRIADO_EM" type="TIMESTAMP" isMandatory="true" length="7"/>
+		<db-attribute name="CRIADO_POR" type="VARCHAR" isMandatory="true" length="40"/>
+		<db-attribute name="DATA" type="TIMESTAMP" isMandatory="true" length="7"/>
+		<db-attribute name="ESTADO" type="DECIMAL" isMandatory="true" length="15" scale="2"/>
+		<db-attribute name="ID" type="INTEGER" isPrimaryKey="true" isMandatory="true" length="22"/>
+		<db-attribute name="NUM_PEDIDO" type="VARCHAR" isMandatory="true" length="15"/>
+	</db-entity>
+	<db-entity name="VO_INTERVENIENTES">
+		<db-attribute name="ALTERADO_EM" type="TIMESTAMP" isMandatory="true" length="7"/>
+		<db-attribute name="ALTERADO_POR" type="VARCHAR" isMandatory="true" length="40"/>
+		<db-attribute name="CODIGO_POSTAL3" type="VARCHAR" length="3"/>
+		<db-attribute name="CODIGO_POSTAL4" type="VARCHAR" length="4"/>
+		<db-attribute name="CRIADO_EM" type="TIMESTAMP" isMandatory="true" length="7"/>
+		<db-attribute name="CRIADO_POR" type="VARCHAR" isMandatory="true" length="40"/>
+		<db-attribute name="DATA_EMISSAO" type="TIMESTAMP" length="7"/>
+		<db-attribute name="DOC_ID" type="INTEGER" isMandatory="true" length="22"/>
+		<db-attribute name="EMAIL" type="VARCHAR" length="50"/>
+		<db-attribute name="ENTIDADE_EMITENTE" type="VARCHAR" length="100"/>
+		<db-attribute name="ID" type="INTEGER" isPrimaryKey="true" isMandatory="true" length="22"/>
+		<db-attribute name="ID_CERTIFICADO" type="INTEGER" length="22"/>
+		<db-attribute name="LOCALIDADE" type="VARCHAR" length="50"/>
+		<db-attribute name="MAIOR_MENOR" type="VARCHAR" length="1"/>
+		<db-attribute name="MORADA" type="VARCHAR" length="240"/>
+		<db-attribute name="NIF" type="VARCHAR" length="9"/>
+		<db-attribute name="NOME" type="VARCHAR" isMandatory="true" length="160"/>
+		<db-attribute name="NUM_CERTIDAO" type="VARCHAR" length="14"/>
+		<db-attribute name="NUM_DOC_ID" type="VARCHAR" length="15"/>
+		<db-attribute name="NUM_PEDIDO" type="VARCHAR" isMandatory="true" length="15"/>
+		<db-attribute name="OUTRO_DOC_ID" type="INTEGER" length="22"/>
+		<db-attribute name="QUALIDADE" type="VARCHAR" isMandatory="true" length="2"/>
+		<db-attribute name="TELEFONE" type="VARCHAR" length="9"/>
+		<db-key-generator>
+			<db-generator-type>ORACLE</db-generator-type>
+			<db-generator-name>ID_VO_INTERVENIENTES</db-generator-name>
+			<db-key-cache-size>1</db-key-cache-size>
+		</db-key-generator>
+	</db-entity>
+               <db-entity name="VO_NOTIFICACAO">
+		<db-attribute name="ALTERADO_EM" type="TIMESTAMP" isMandatory="true" length="6"/>
+		<db-attribute name="ALTERADO_POR" type="VARCHAR" isMandatory="true" length="40"/>
+		<db-attribute name="CODIGO_POSTAL3" type="VARCHAR" length="3"/>
+		<db-attribute name="CODIGO_POSTAL4" type="VARCHAR" length="4"/>
+		<db-attribute name="CRIADO_EM" type="TIMESTAMP" isMandatory="true" length="6"/>
+		<db-attribute name="CRIADO_POR" type="VARCHAR" isMandatory="true" length="40"/>
+                             <db-attribute name="DATA_CONFIRMACAO" type="TIMESTAMP" length="7"/>   
+		<db-attribute name="DATA_NOTIFICACAO" type="TIMESTAMP" isMandatory="true" length="7"/>   
+                            <db-attribute name="ELEMENTOS_FALTA" type="CLOB" length="4000"/>
+                            <db-attribute name="EMAIL" type="VARCHAR" length="50"/>    
+                            <db-attribute name="ESTADO_NOTIFICACAO" type="INTEGER" isMandatory="true" length="22"/> 
+                            <db-attribute name="ID" type="INTEGER" isPrimaryKey="true" isMandatory="true" length="22"/>  
+                            <db-attribute name="ID_PEDIDO" type="INTEGER" isMandatory="true" length="22"/> 
+                            <db-attribute name="LOCALIDADE" type="VARCHAR" length="50"/>
+                            <db-attribute name="MARCA" type="VARCHAR" length="50"/>
+                            <db-attribute name="MATRICULA" type="VARCHAR" length="15" isMandatory="true"/>
+                            <db-attribute name="MORADA" type="VARCHAR" length="240"/>
+                            <db-attribute name="MOTIVO_INACTIVACAO" type="VARCHAR" length="50"/>
+                            <db-attribute name="NOME" type="VARCHAR" isMandatory="true" length="160"/>
+                            <db-attribute name="NUM_PEDIDO" type="VARCHAR" isMandatory="true" length="15"/>
+                            <db-attribute name="TIPO_NOTIFICACAO" type="INTEGER" isMandatory="true" length="22"/>                           
+		<db-key-generator>
+			<db-generator-type>ORACLE</db-generator-type>
+			<db-generator-name>ID_VO_NOTIFICACAO</db-generator-name>
+			<db-key-cache-size>1</db-key-cache-size>
+		</db-key-generator>
+	</db-entity>
+	<db-entity name="VO_PEDIDOS_REGISTO">
+		<db-attribute name="ALTERADO_EM" type="TIMESTAMP" isMandatory="true" length="7"/>
+		<db-attribute name="ALTERADO_POR" type="VARCHAR" isMandatory="true" length="40"/>
+		<db-attribute name="CHAVE" type="VARCHAR" length="100"/>
+		<db-attribute name="CLAUSULAPENAL_RESERVA" type="DECIMAL" length="15" scale="2"/>
+		<db-attribute name="COD_CONSERVATORIA" type="VARCHAR" isMandatory="true" length="40"/>
+		<db-attribute name="COMENTARIOS" type="CLOB" length="4000"/>
+		<db-attribute name="COMPOSTO_COM" type="VARCHAR" length="10"/>
+		<db-attribute name="CONFIRMACAO_ONLINE" type="VARCHAR" length="1"/>
+		<db-attribute name="CONSERVATORIA_ARQUIVO" type="VARCHAR" length="40"/>
+		<db-attribute name="CRIADO_EM" type="TIMESTAMP" isMandatory="true" length="7"/>
+		<db-attribute name="CRIADO_POR" type="VARCHAR" isMandatory="true" length="40"/>
+		<db-attribute name="DATA_AA" type="TIMESTAMP" length="7"/>
+		<db-attribute name="DATA_ACERTO" type="TIMESTAMP" length="7"/>
+		<db-attribute name="DATA_APRESENTACAO" type="TIMESTAMP" length="7"/>
+		<db-attribute name="DATA_APRESENTACAO_REGISTO" type="TIMESTAMP" length="7"/>
+		<db-attribute name="DATA_ARQUIVO" type="TIMESTAMP" length="7"/>
+		<db-attribute name="DATA_CONFIRMACAO" type="TIMESTAMP" length="7"/>
+		<db-attribute name="DATA_CONTRATO" type="TIMESTAMP" length="7"/>
+		<db-attribute name="DATA_ESTADO" type="TIMESTAMP" length="7"/>
+		<db-attribute name="DATA_FIM_LOCACAO" type="TIMESTAMP" length="7"/>
+		<db-attribute name="DATA_INICIO_LOCACAO" type="TIMESTAMP" length="7"/>
+		<db-attribute name="DATA_NEGOCIO" type="TIMESTAMP" length="7"/>
+		<db-attribute name="DATA_NOTIFICACAO" type="TIMESTAMP" length="7"/>
+		<db-attribute name="DATA_PAGAMENTO" type="TIMESTAMP" length="7"/>
+		<db-attribute name="DATA_PEDIDO" type="TIMESTAMP" isMandatory="true" length="7"/>
+		<db-attribute name="DATA_PUBLICACAO" type="TIMESTAMP" length="7"/>
+		<db-attribute name="DESCRICAO_ACERTO" type="VARCHAR" length="160"/>
+		<db-attribute name="DESCRITIVO_TRIBUNAL" type="VARCHAR" length="160"/>
+		<db-attribute name="DOCUMENTO_ARQUIVADO" type="INTEGER" length="1"/>
+		<db-attribute name="DOC_CONFIRMACAO" type="VARCHAR" length="15"/>
+		<db-attribute name="ESTADO" type="INTEGER" isMandatory="true" length="22"/>
+		<db-attribute name="ID" type="INTEGER" isPrimaryKey="true" isMandatory="true" length="22"/>
+		<db-attribute name="ID_REF_MB" type="INTEGER" length="15"/>
+		<db-attribute name="ISENCAO_PAGAMENTO" type="VARCHAR" length="1"/>
+		<db-attribute name="MARCA" type="VARCHAR" isMandatory="true" length="50"/>
+		<db-attribute name="MATRICULA" type="VARCHAR" isMandatory="true" length="15"/>
+		<db-attribute name="MONTANTE_PENHORA" type="DECIMAL" length="13" scale="2"/>
+		<db-attribute name="MOTIVO_SEGUNDA_VIA" type="VARCHAR" length="10"/>
+		<db-attribute name="NOME_ANTERIOR" type="VARCHAR" length="160"/>
+		<db-attribute name="NUM_APRESENTACAO" type="INTEGER" length="15"/>
+		<db-attribute name="NUM_APRESENTACAO_REGISTO" type="INTEGER" length="15"/>
+		<db-attribute name="NUM_CONTA" type="INTEGER" length="15"/>
+		<db-attribute name="NUM_PEDIDO" type="VARCHAR" isMandatory="true" length="15"/>
+		<db-attribute name="NUM_QUADRO" type="VARCHAR" length="50"/>
+		<db-attribute name="N_PROCESSO" type="VARCHAR" length="18"/>
+		<db-attribute name="ORIGEM_CERTIDAO" type="VARCHAR" length="2"/>
+		<db-attribute name="QUANTIA_HPA" type="DECIMAL" length="15" scale="2"/>
+		<db-attribute name="QUANTIA_RESERVA" type="DECIMAL" length="15" scale="2"/>
+		<db-attribute name="QUOTA_PARTE_ADQUIRIDA" type="VARCHAR" length="12"/>
+		<db-attribute name="QUOTA_PARTE_PERT" type="VARCHAR" length="12"/>
+		<db-attribute name="REFERENCIA_PAGAMENTO" type="INTEGER" length="12"/>
+		<db-attribute name="RENTACAR" type="VARCHAR" length="1"/>
+		<db-attribute name="TIPO_CONFIRMACAO" type="VARCHAR" length="1"/>
+		<db-attribute name="TIPO_PEDIDO" type="VARCHAR" isMandatory="true" length="10"/>
+		<db-attribute name="TIPO_VEICULO" type="VARCHAR" length="1"/>
+		<db-attribute name="URGENTE" type="VARCHAR" length="1"/>
+		<db-attribute name="VALOR" type="DECIMAL" length="15" scale="2"/>
+		<db-attribute name="VALOR_ACERTO" type="DECIMAL" length="15" scale="2"/>
+		<db-attribute name="VALOR_AGRAVAMENTO" type="DECIMAL" length="15" scale="2"/>
+		<db-attribute name="VALOR_IMPOSTO_SELO" type="DECIMAL" length="15" scale="2"/>
+		<db-attribute name="VALOR_REDUCAO" type="DECIMAL" length="15" scale="2"/>
+		<db-attribute name="VALOR_TOTAL" type="DECIMAL" length="15" scale="2"/>
+		<db-attribute name="VALOR_URGENCIA" type="DECIMAL" length="15" scale="2"/>
+		<db-key-generator>
+			<db-generator-type>ORACLE</db-generator-type>
+			<db-generator-name>ID_VO_PEDIDOS_REGISTO</db-generator-name>
+			<db-key-cache-size>1</db-key-cache-size>
+		</db-key-generator>
+	</db-entity>
+	<db-entity name="VO_REF_MB_PEDIDO">
+		<db-attribute name="ALTERADO_EM" type="TIMESTAMP" isMandatory="true" length="7"/>
+		<db-attribute name="ALTERADO_POR" type="VARCHAR" isMandatory="true" length="40"/>
+		<db-attribute name="CRIADO_EM" type="TIMESTAMP" isMandatory="true" length="7"/>
+		<db-attribute name="CRIADO_POR" type="VARCHAR" isMandatory="true" length="40"/>
+		<db-attribute name="DATA" type="TIMESTAMP" isMandatory="true" length="7"/>
+		<db-attribute name="DATA_LIMITE" type="TIMESTAMP" isMandatory="true" length="7"/>
+		<db-attribute name="DATA_PAGAMENTO" type="TIMESTAMP" length="7"/>
+		<db-attribute name="ENTIDADE" type="VARCHAR" isMandatory="true" length="10"/>
+		<db-attribute name="ESTADO" type="VARCHAR" isMandatory="true" length="15"/>
+		<db-attribute name="ID" type="INTEGER" isPrimaryKey="true" isMandatory="true" length="22"/>
+		<db-attribute name="ID_REFERENCIA" type="VARCHAR" isMandatory="true" length="50"/>
+		<db-attribute name="REFERENCIA" type="VARCHAR" isMandatory="true" length="10"/>
+		<db-attribute name="VALOR" type="DECIMAL" isMandatory="true" length="15" scale="2"/>
+		<db-attribute name="VALOR_PAGO" type="DECIMAL" length="15" scale="2"/>
+		<db-key-generator>
+			<db-generator-type>ORACLE</db-generator-type>
+			<db-generator-name>ID_VO_REF_MB_PEDIDO</db-generator-name>
+			<db-key-cache-size>1</db-key-cache-size>
+		</db-key-generator>
+	</db-entity>
+	<db-entity name="VO_SUPRIMENTOS">
+		<db-attribute name="ALTERADO_EM" type="TIMESTAMP" isMandatory="true" length="7"/>
+		<db-attribute name="ALTERADO_POR" type="VARCHAR" isMandatory="true" length="40"/>
+		<db-attribute name="CRIADO_EM" type="TIMESTAMP" isMandatory="true" length="7"/>
+		<db-attribute name="CRIADO_POR" type="VARCHAR" isMandatory="true" length="40"/>
+		<db-attribute name="ID" type="INTEGER" isPrimaryKey="true" isMandatory="true" length="22"/>
+		<db-attribute name="ID_PEDIDO" type="INTEGER" isMandatory="true" length="22"/>
+		<db-attribute name="ID_SUPRIMENTO" type="INTEGER" isMandatory="true" length="22"/>
+		<db-key-generator>
+			<db-generator-type>ORACLE</db-generator-type>
+			<db-generator-name>ID_VO_SUPRIMENTOS</db-generator-name>
+			<db-key-cache-size>1</db-key-cache-size>
+		</db-key-generator>
+	</db-entity>
+        <db-entity name="ARTIGOS_V">
+                <db-attribute name="ID" type="INTEGER" isPrimaryKey="true" isMandatory="true" length="22"/>
+                <db-attribute name="NUM_PEDIDO" type="VARCHAR" length="15"/>
+                <db-attribute name="TIPO_PEDIDO" type="VARCHAR" length="10"/>
+                <db-attribute name="COMPOSTO_COM" type="VARCHAR" length="10"/>
+                <db-attribute name="TIPO_VEICULO" type="VARCHAR" length="1"/>
+                <db-attribute name="DATA_PEDIDO" type="TIMESTAMP" length="7"/>
+                <db-attribute name="DATA_NEGOCIO" type="TIMESTAMP" length="7"/>
+                <db-attribute name="VALOR_TOTAL" type="DECIMAL" length="15" scale="2"/>
+                <db-attribute name="DATA_VIGOR_ARTIGO" type="CHAR" length="10"/>                
+                <db-attribute name="VALOR" type="DECIMAL" length="15" scale="2"/>    
+                <db-attribute name="ARTIGO_EMOLUMENTO" type="VARCHAR" length="36"/>    
+                <db-attribute name="VALOR_REDUCAO" type="DECIMAL" length="15" scale="2"/>    
+                <db-attribute name="ARTIGO_REDUCAO" type="VARCHAR" length="25"/>
+                <db-attribute name="VALOR_AGRAVAMENTO" type="DECIMAL" length="15" scale="2"/>
+                <db-attribute name="ARTIGO_AGRAVAMENTO" type="CHAR" length="18"/>
+        </db-entity>   
+	<obj-entity name="ChaveAcesso" className="novabase.itij.autoonline.data.ChaveAcesso" dbEntityName="CHAVE_ACESSO">
+		<obj-attribute name="activa" type="java.lang.String" db-attribute-path="ACTIVA"/>
+		<obj-attribute name="alteradoEm" type="java.util.Date" db-attribute-path="ALTERADO_EM"/>
+		<obj-attribute name="alteradoPor" type="java.lang.String" db-attribute-path="ALTERADO_POR"/>
+		<obj-attribute name="chave" type="java.lang.String" db-attribute-path="CHAVE"/>
+		<obj-attribute name="criadoEm" type="java.util.Date" db-attribute-path="CRIADO_EM"/>
+		<obj-attribute name="criadoPor" type="java.lang.String" db-attribute-path="CRIADO_POR"/>
+		<obj-attribute name="dataFinal" type="java.util.Date" db-attribute-path="DATA_FINAL"/>
+		<obj-attribute name="dataInicial" type="java.util.Date" db-attribute-path="DATA_INICIAL"/>
+		<obj-attribute name="numPedido" type="java.lang.String" db-attribute-path="NUM_PEDIDO"/>
+	</obj-entity>
+	<obj-entity name="Codigos" className="novabase.itij.autoonline.data.Codigos" dbEntityName="CODIGOS">
+		<obj-attribute name="alteradoEm" type="java.util.Date" db-attribute-path="ALTERADO_EM"/>
+		<obj-attribute name="alteradoPor" type="java.lang.String" db-attribute-path="ALTERADO_POR"/>
+		<obj-attribute name="codigo" type="java.lang.Integer" db-attribute-path="CODIGO"/>
+		<obj-attribute name="criadoEm" type="java.util.Date" db-attribute-path="CRIADO_EM"/>
+		<obj-attribute name="criadoPor" type="java.lang.String" db-attribute-path="CRIADO_POR"/>
+		<obj-attribute name="descricao" type="java.lang.String" db-attribute-path="DESCRICAO"/>
+		<obj-attribute name="estado" type="java.lang.String" db-attribute-path="ESTADO"/>
+		<obj-attribute name="ordem" type="java.lang.Integer" db-attribute-path="ORDEM"/>
+		<obj-attribute name="tipo" type="java.lang.String" db-attribute-path="TIPO"/>
+	</obj-entity>
+	<obj-entity name="Conservatoria" className="novabase.itij.autoonline.data.Conservatoria" dbEntityName="CONSERVATORIA">
+		<obj-attribute name="alteradoEm" type="java.util.Date" db-attribute-path="ALTERADO_EM"/>
+		<obj-attribute name="alteradoPor" type="java.lang.String" db-attribute-path="ALTERADO_POR"/>
+		<obj-attribute name="arquivo" type="java.lang.Integer" db-attribute-path="ARQUIVO"/>
+		<obj-attribute name="codigo" type="java.lang.String" db-attribute-path="CODIGO"/>
+		<obj-attribute name="criadoEm" type="java.util.Date" db-attribute-path="CRIADO_EM"/>
+		<obj-attribute name="criadoPor" type="java.lang.String" db-attribute-path="CRIADO_POR"/>
+		<obj-attribute name="email" type="java.lang.String" db-attribute-path="EMAIL"/>
+		<obj-attribute name="estado" type="java.lang.String" db-attribute-path="ESTADO"/>
+		<obj-attribute name="morada" type="java.lang.String" db-attribute-path="MORADA"/>
+		<obj-attribute name="nif" type="java.lang.String" db-attribute-path="NIF"/>
+		<obj-attribute name="nome" type="java.lang.String" db-attribute-path="NOME"/>
+		<obj-attribute name="ordenacao" type="java.lang.String" db-attribute-path="ORDENACAO"/>
+	</obj-entity>
+	<obj-entity name="Conteudo" className="novabase.itij.autoonline.data.Conteudo" dbEntityName="CONTEUDO">
+		<obj-attribute name="alteradoEm" type="java.util.Date" db-attribute-path="ALTERADO_EM"/>
+		<obj-attribute name="alteradoPor" type="java.lang.String" db-attribute-path="ALTERADO_POR"/>
+		<obj-attribute name="corpoConteudo" type="java.lang.String" db-attribute-path="CORPO_CONTEUDO"/>
+		<obj-attribute name="criadoEm" type="java.util.Date" db-attribute-path="CRIADO_EM"/>
+		<obj-attribute name="criadoPor" type="java.lang.String" db-attribute-path="CRIADO_POR"/>
+		<obj-attribute name="dataFinalValidade" type="java.util.Date" db-attribute-path="DATA_FINAL_VALIDADE"/>
+		<obj-attribute name="dataInicialValidade" type="java.util.Date" db-attribute-path="DATA_INICIAL_VALIDADE"/>
+		<obj-attribute name="estado" type="java.lang.String" db-attribute-path="ESTADO"/>
+		<obj-attribute name="id" type="java.lang.Integer" db-attribute-path="ID"/>
+		<obj-attribute name="idFilenet" type="java.lang.String" db-attribute-path="ID_FILENET"/>
+		<obj-attribute name="idioma" type="java.lang.String" db-attribute-path="IDIOMA"/>
+		<obj-attribute name="nomeDocumento" type="java.lang.String" db-attribute-path="NOME_DOCUMENTO"/>
+		<obj-attribute name="tipoConteudo" type="java.lang.String" db-attribute-path="TIPO_CONTEUDO"/>
+		<obj-attribute name="tipoDocumento" type="java.lang.String" db-attribute-path="TIPO_DOCUMENTO"/>
+		<obj-attribute name="titulo" type="java.lang.String" db-attribute-path="TITULO"/>
+		<obj-attribute name="validade" type="java.lang.String" db-attribute-path="VALIDADE"/>
+	</obj-entity>
+	<obj-entity name="Distribuicao" className="novabase.itij.autoonline.data.Distribuicao" dbEntityName="DISTRIBUICAO">
+		<obj-attribute name="codConservatoria" type="java.lang.String" db-attribute-path="COD_CONSERVATORIA"/>
+		<obj-attribute name="criadoEm" type="java.util.Date" db-attribute-path="CRIADO_EM"/>
+		<obj-attribute name="criadoPor" type="java.lang.String" db-attribute-path="CRIADO_POR"/>
+		<obj-attribute name="nPedidosDist" type="java.lang.Integer" db-attribute-path="N_PEDIDOS_DIST"/>
+		<obj-attribute name="percentagem" type="java.lang.Double" db-attribute-path="PERCENTAGEM"/>
+		<obj-attribute name="tipoPedido" type="java.lang.String" db-attribute-path="TIPO_PEDIDO"/>
+	</obj-entity>
+	<obj-entity name="DistribuicaoHelp" className="novabase.itij.autoonline.data.DistribuicaoHelp" dbEntityName="DISTRIBUICAO_HELP">
+		<obj-attribute name="freqDist" type="java.lang.Integer" db-attribute-path="FREQ_DIST"/>
+	</obj-entity>
+	<obj-entity name="DistribuicaoPrioridade" className="novabase.itij.autoonline.data.DistribuicaoPrioridade" dbEntityName="DISTRIBUICAO_PRIORIDADE">
+		<obj-attribute name="resultado" type="java.lang.String" db-attribute-path="RESULTADO"/>
+		<obj-attribute name="tipoPedido1" type="java.lang.String" db-attribute-path="TIPO_PEDIDO_1"/>
+		<obj-attribute name="tipoPedido2" type="java.lang.String" db-attribute-path="TIPO_PEDIDO_2"/>
+	</obj-entity>
+	<obj-entity name="Feriados" className="novabase.itij.autoonline.data.Feriados" dbEntityName="FERIADOS">
+		<obj-attribute name="alteradoEm" type="java.util.Date" db-attribute-path="ALTERADO_EM"/>
+		<obj-attribute name="alteradoPor" type="java.lang.String" db-attribute-path="ALTERADO_POR"/>
+		<obj-attribute name="codConservatoria" type="java.lang.String" db-attribute-path="COD_CONSERVATORIA"/>
+		<obj-attribute name="criadoEm" type="java.util.Date" db-attribute-path="CRIADO_EM"/>
+		<obj-attribute name="criadoPor" type="java.lang.String" db-attribute-path="CRIADO_POR"/>
+		<obj-attribute name="feriado" type="java.lang.String" db-attribute-path="FERIADO"/>
+		<obj-attribute name="id" type="java.lang.Integer" db-attribute-path="ID"/>
+		<obj-attribute name="motivo" type="java.lang.String" db-attribute-path="MOTIVO"/>
+		<obj-attribute name="tipoFeriado" type="java.lang.String" db-attribute-path="TIPO_FERIADO"/>
+	</obj-entity>
+	<obj-entity name="TbCodigosPostais" className="novabase.itij.autoonline.data.TbCodigosPostais" dbEntityName="TB_CODIGOS_POSTAIS">
+		<obj-attribute name="artCod" type="java.lang.String" db-attribute-path="ART_COD"/>
+		<obj-attribute name="artDesign" type="java.lang.String" db-attribute-path="ART_DESIGN"/>
+		<obj-attribute name="artLocal" type="java.lang.String" db-attribute-path="ART_LOCAL"/>
+		<obj-attribute name="artTipo" type="java.lang.String" db-attribute-path="ART_TIPO"/>
+		<obj-attribute name="artTitulo" type="java.lang.String" db-attribute-path="ART_TITULO"/>
+		<obj-attribute name="cc" type="java.lang.String" db-attribute-path="CC"/>
+		<obj-attribute name="cliente" type="java.lang.String" db-attribute-path="CLIENTE"/>
+		<obj-attribute name="cp3" type="java.lang.String" db-attribute-path="CP3"/>
+		<obj-attribute name="cp4" type="java.lang.String" db-attribute-path="CP4"/>
+		<obj-attribute name="cpalf" type="java.lang.String" db-attribute-path="CPALF"/>
+		<obj-attribute name="dd" type="java.lang.String" db-attribute-path="DD"/>
+		<obj-attribute name="idPk" type="java.lang.Integer" db-attribute-path="ID_PK"/>
+		<obj-attribute name="llll" type="java.lang.String" db-attribute-path="LLLL"/>
+		<obj-attribute name="localidade" type="java.lang.String" db-attribute-path="LOCALIDADE"/>
+		<obj-attribute name="porta" type="java.lang.String" db-attribute-path="PORTA"/>
+		<obj-attribute name="priPre" type="java.lang.String" db-attribute-path="PRI_PRE"/>
+		<obj-attribute name="segPrep" type="java.lang.String" db-attribute-path="SEG_PREP"/>
+		<obj-attribute name="troco" type="java.lang.String" db-attribute-path="TROCO"/>
+	</obj-entity>
+	<obj-entity name="Utilizadores" className="novabase.itij.autoonline.data.Utilizadores" dbEntityName="UTILIZADORES">
+		<obj-attribute name="alteradoEm" type="java.util.Date" db-attribute-path="ALTERADO_EM"/>
+		<obj-attribute name="alteradoPor" type="java.lang.String" db-attribute-path="ALTERADO_POR"/>
+		<obj-attribute name="codConservatoria" type="java.lang.String" db-attribute-path="COD_CONSERVATORIA"/>
+		<obj-attribute name="criadoEm" type="java.util.Date" db-attribute-path="CRIADO_EM"/>
+		<obj-attribute name="criadoPor" type="java.lang.String" db-attribute-path="CRIADO_POR"/>
+		<obj-attribute name="email" type="java.lang.String" db-attribute-path="EMAIL"/>
+		<obj-attribute name="estado" type="java.lang.String" db-attribute-path="ESTADO"/>
+		<obj-attribute name="login" type="java.lang.String" db-attribute-path="LOGIN"/>
+		<obj-attribute name="nome" type="java.lang.String" db-attribute-path="NOME"/>
+		<obj-attribute name="password" type="java.lang.String" db-attribute-path="PASSWORD"/>
+		<obj-attribute name="perfil" type="java.lang.String" db-attribute-path="PERFIL"/>
+		<obj-attribute name="ultimoAcessoEm" type="java.util.Date" db-attribute-path="ULTIMO_ACESSO_EM"/>
+	</obj-entity>
+	<obj-entity name="VoCentroArbitral" className="novabase.itij.autoonline.data.VoCentroArbitral" dbEntityName="VO_CENTRO_ARBITRAL">
+		<obj-attribute name="alteradoEm" type="java.util.Date" db-attribute-path="ALTERADO_EM"/>
+		<obj-attribute name="alteradoPor" type="java.lang.String" db-attribute-path="ALTERADO_POR"/>
+		<obj-attribute name="criadoEm" type="java.util.Date" db-attribute-path="CRIADO_EM"/>
+		<obj-attribute name="criadoPor" type="java.lang.String" db-attribute-path="CRIADO_POR"/>
+		<obj-attribute name="numPedido" type="java.lang.String" db-attribute-path="NUM_PEDIDO"/>
+		<obj-attribute name="sujActivo" type="java.lang.String" db-attribute-path="SUJ_ACTIVO"/>
+		<obj-attribute name="sujPassivo" type="java.lang.String" db-attribute-path="SUJ_PASSIVO"/>
+	</obj-entity>
+	<obj-entity name="VoCertificados" className="novabase.itij.autoonline.data.VoCertificados" dbEntityName="VO_CERTIFICADOS">
+		<obj-attribute name="alteradoEm" type="java.util.Date" db-attribute-path="ALTERADO_EM"/>
+		<obj-attribute name="alteradoPor" type="java.lang.String" db-attribute-path="ALTERADO_POR"/>
+		<obj-attribute name="codigoPostal3" type="java.lang.String" db-attribute-path="CODIGO_POSTAL3"/>
+		<obj-attribute name="codigoPostal4" type="java.lang.String" db-attribute-path="CODIGO_POSTAL4"/>
+		<obj-attribute name="criadoEm" type="java.util.Date" db-attribute-path="CRIADO_EM"/>
+		<obj-attribute name="criadoPor" type="java.lang.String" db-attribute-path="CRIADO_POR"/>
+		<obj-attribute name="email" type="java.lang.String" db-attribute-path="EMAIL"/>
+		<obj-attribute name="estado" type="java.lang.String" db-attribute-path="ESTADO"/>
+		<obj-attribute name="id" type="java.lang.Integer" db-attribute-path="ID"/>
+		<obj-attribute name="localidade" type="java.lang.String" db-attribute-path="LOCALIDADE"/>
+		<obj-attribute name="morada" type="java.lang.String" db-attribute-path="MORADA"/>
+		<obj-attribute name="nome" type="java.lang.String" db-attribute-path="NOME"/>
+		<obj-attribute name="numDocumento" type="java.lang.String" db-attribute-path="NUM_DOCUMENTO"/>
+		<obj-attribute name="numSerie" type="java.lang.String" db-attribute-path="NUM_SERIE"/>
+		<obj-attribute name="tipo" type="java.lang.String" db-attribute-path="TIPO"/>
+	</obj-entity>
+	<obj-entity name="VoDocumentos" className="novabase.itij.autoonline.data.VoDocumentos" dbEntityName="VO_DOCUMENTOS">
+		<obj-attribute name="alteradoEm" type="java.util.Date" db-attribute-path="ALTERADO_EM"/>
+		<obj-attribute name="alteradoPor" type="java.lang.String" db-attribute-path="ALTERADO_POR"/>
+		<obj-attribute name="caminho" type="java.lang.String" db-attribute-path="CAMINHO"/>
+		<obj-attribute name="criadoEm" type="java.util.Date" db-attribute-path="CRIADO_EM"/>
+		<obj-attribute name="criadoPor" type="java.lang.String" db-attribute-path="CRIADO_POR"/>
+		<obj-attribute name="estado" type="java.lang.String" db-attribute-path="ESTADO"/>
+		<obj-attribute name="idFilenet" type="java.lang.String" db-attribute-path="ID_FILENET"/>
+		<obj-attribute name="nome" type="java.lang.String" db-attribute-path="NOME"/>
+		<obj-attribute name="numPedido" type="java.lang.String" db-attribute-path="NUM_PEDIDO"/>
+	</obj-entity>
+	<obj-entity name="VoEmissaoFactura" className="novabase.itij.autoonline.data.VoEmissaoFactura" dbEntityName="VO_EMISSAO_FACTURA">
+		<obj-attribute name="codPostal3" type="java.lang.String" db-attribute-path="COD_POSTAL3"/>
+		<obj-attribute name="codPostal4" type="java.lang.String" db-attribute-path="COD_POSTAL4"/>
+		<obj-attribute name="localidadePostal" type="java.lang.String" db-attribute-path="LOCALIDADE_POSTAL"/>
+		<obj-attribute name="morada" type="java.lang.String" db-attribute-path="MORADA"/>
+		<obj-attribute name="nif" type="java.lang.Integer" db-attribute-path="NIF"/>
+		<obj-attribute name="nome" type="java.lang.String" db-attribute-path="NOME"/>
+		<obj-attribute name="numPedidoFk" type="java.lang.String" db-attribute-path="NUM_PEDIDO_FK"/>
+	</obj-entity>
+	<obj-entity name="VoHistoricoEstado" className="novabase.itij.autoonline.data.VoHistoricoEstado" dbEntityName="VO_HISTORICO_ESTADO">
+		<obj-attribute name="alteradoEm" type="java.util.Date" db-attribute-path="ALTERADO_EM"/>
+		<obj-attribute name="alteradoPor" type="java.lang.String" db-attribute-path="ALTERADO_POR"/>
+		<obj-attribute name="criadoEm" type="java.util.Date" db-attribute-path="CRIADO_EM"/>
+		<obj-attribute name="criadoPor" type="java.lang.String" db-attribute-path="CRIADO_POR"/>
+		<obj-attribute name="data" type="java.util.Date" db-attribute-path="DATA"/>
+		<obj-attribute name="estado" type="java.lang.Integer" db-attribute-path="ESTADO"/>
+		<obj-attribute name="numPedido" type="java.lang.String" db-attribute-path="NUM_PEDIDO"/>
+	</obj-entity>
+	<obj-entity name="VoIntervenientes" className="novabase.itij.autoonline.data.VoIntervenientes" dbEntityName="VO_INTERVENIENTES">
+		<obj-attribute name="alteradoEm" type="java.util.Date" db-attribute-path="ALTERADO_EM"/>
+		<obj-attribute name="alteradoPor" type="java.lang.String" db-attribute-path="ALTERADO_POR"/>
+		<obj-attribute name="codigoPostal3" type="java.lang.String" db-attribute-path="CODIGO_POSTAL3"/>
+		<obj-attribute name="codigoPostal4" type="java.lang.String" db-attribute-path="CODIGO_POSTAL4"/>
+		<obj-attribute name="criadoEm" type="java.util.Date" db-attribute-path="CRIADO_EM"/>
+		<obj-attribute name="criadoPor" type="java.lang.String" db-attribute-path="CRIADO_POR"/>
+		<obj-attribute name="dataEmissao" type="java.util.Date" db-attribute-path="DATA_EMISSAO"/>
+		<obj-attribute name="docId" type="java.lang.Integer" db-attribute-path="DOC_ID"/>
+		<obj-attribute name="email" type="java.lang.String" db-attribute-path="EMAIL"/>
+		<obj-attribute name="entidadeEmitente" type="java.lang.String" db-attribute-path="ENTIDADE_EMITENTE"/>
+		<obj-attribute name="idCertificado" type="java.lang.Integer" db-attribute-path="ID_CERTIFICADO"/>
+		<obj-attribute name="localidade" type="java.lang.String" db-attribute-path="LOCALIDADE"/>
+		<obj-attribute name="maiorMenor" type="java.lang.String" db-attribute-path="MAIOR_MENOR"/>
+		<obj-attribute name="morada" type="java.lang.String" db-attribute-path="MORADA"/>
+		<obj-attribute name="nif" type="java.lang.String" db-attribute-path="NIF"/>
+		<obj-attribute name="nome" type="java.lang.String" db-attribute-path="NOME"/>
+		<obj-attribute name="numCertidao" type="java.lang.String" db-attribute-path="NUM_CERTIDAO"/>
+		<obj-attribute name="numDocId" type="java.lang.String" db-attribute-path="NUM_DOC_ID"/>
+		<obj-attribute name="numPedido" type="java.lang.String" db-attribute-path="NUM_PEDIDO"/>
+		<obj-attribute name="outroDocId" type="java.lang.Integer" db-attribute-path="OUTRO_DOC_ID"/>
+		<obj-attribute name="qualidade" type="java.lang.String" db-attribute-path="QUALIDADE"/>
+		<obj-attribute name="telefone" type="java.lang.String" db-attribute-path="TELEFONE"/>
+	 </obj-entity>
+               <obj-entity name="VoNotificacao" className="novabase.itij.autoonline.data.VoNotificacao" dbEntityName="VO_NOTIFICACAO">
+                             <obj-attribute name="alteradoEm" type="java.util.Date" db-attribute-path="ALTERADO_EM"/>
+		<obj-attribute name="alteradoPor" type="java.lang.String" db-attribute-path="ALTERADO_POR"/>
+		<obj-attribute name="codigoPostal3" type="java.lang.String" db-attribute-path="CODIGO_POSTAL3"/>
+		<obj-attribute name="codigoPostal4" type="java.lang.String" db-attribute-path="CODIGO_POSTAL4"/>
+		<obj-attribute name="criadoEm" type="java.util.Date" db-attribute-path="CRIADO_EM"/>
+		<obj-attribute name="criadoPor" type="java.lang.String" db-attribute-path="CRIADO_POR"/>  
+                             <obj-attribute name="dataConfirmacao" type="java.util.Date" db-attribute-path="DATA_CONFIRMACAO"/>   
+                             <obj-attribute name="dataNotificacao" type="java.util.Date" db-attribute-path="DATA_NOTIFICACAO"/>
+                             <obj-attribute name="elementosFalta" type="java.lang.String" db-attribute-path="ELEMENTOS_FALTA"/>
+                             <obj-attribute name="email" type="java.lang.String" db-attribute-path="EMAIL"/>
+                             <obj-attribute name="estadoNotificacao" type="java.lang.Integer" db-attribute-path="ESTADO_NOTIFICACAO"/>
+		<obj-attribute name="id" type="java.lang.Integer" db-attribute-path="ID"/>   
+                             <obj-attribute name="idPedido" type="java.lang.Integer" db-attribute-path="ID_PEDIDO"/>
+                             <obj-attribute name="localidade" type="java.lang.String" db-attribute-path="LOCALIDADE"/>                            
+                             <obj-attribute name="marca" type="java.lang.String" db-attribute-path="MARCA"/>
+                             <obj-attribute name="matricula" type="java.lang.String" db-attribute-path="MATRICULA"/>
+                             <obj-attribute name="morada" type="java.lang.String" db-attribute-path="MORADA"/> 
+                             <obj-attribute name="motivoInactivacao" type="java.lang.String" db-attribute-path="MOTIVO_INACTIVACAO"/> 
+                            <obj-attribute name="nome" type="java.lang.String" db-attribute-path="NOME"/>
+                            <obj-attribute name="numPedido" type="java.lang.String" db-attribute-path="NUM_PEDIDO"/>
+                            <obj-attribute name="tipoNotificacao" type="java.lang.Integer" db-attribute-path="TIPO_NOTIFICACAO"/>                        
+               </obj-entity>              
+               <obj-entity name="VoPedidosRegisto" className="novabase.itij.autoonline.data.VoPedidosRegisto" lock-type="optimistic" dbEntityName="VO_PEDIDOS_REGISTO">
+		<obj-attribute name="alteradoEm" type="java.util.Date" db-attribute-path="ALTERADO_EM"/>
+		<obj-attribute name="alteradoPor" type="java.lang.String" lock="true" db-attribute-path="ALTERADO_POR"/>
+		<obj-attribute name="chave" type="java.lang.String" db-attribute-path="CHAVE"/>
+		<obj-attribute name="clausulapenalReserva" type="java.lang.Double" db-attribute-path="CLAUSULAPENAL_RESERVA"/>
+		<obj-attribute name="codConservatoria" type="java.lang.String" db-attribute-path="COD_CONSERVATORIA"/>
+		<obj-attribute name="comentarios" type="java.lang.String" db-attribute-path="COMENTARIOS"/>
+		<obj-attribute name="compostoCom" type="java.lang.String" db-attribute-path="COMPOSTO_COM"/>
+		<obj-attribute name="confirmacaoOnline" type="java.lang.String" db-attribute-path="CONFIRMACAO_ONLINE"/>
+		<obj-attribute name="conservatoriaArquivo" type="java.lang.String" db-attribute-path="CONSERVATORIA_ARQUIVO"/>
+		<obj-attribute name="criadoEm" type="java.util.Date" db-attribute-path="CRIADO_EM"/>
+		<obj-attribute name="criadoPor" type="java.lang.String" db-attribute-path="CRIADO_POR"/>
+		<obj-attribute name="dataAa" type="java.util.Date" db-attribute-path="DATA_AA"/>
+		<obj-attribute name="dataAcerto" type="java.util.Date" db-attribute-path="DATA_ACERTO"/>
+		<obj-attribute name="dataApresentacao" type="java.util.Date" db-attribute-path="DATA_APRESENTACAO"/>
+		<obj-attribute name="dataApresentacaoRegisto" type="java.util.Date" db-attribute-path="DATA_APRESENTACAO_REGISTO"/>
+		<obj-attribute name="dataArquivo" type="java.util.Date" db-attribute-path="DATA_ARQUIVO"/>
+		<obj-attribute name="dataConfirmacao" type="java.util.Date" db-attribute-path="DATA_CONFIRMACAO"/>
+		<obj-attribute name="dataContrato" type="java.util.Date" db-attribute-path="DATA_CONTRATO"/>
+		<obj-attribute name="dataEstado" type="java.util.Date" db-attribute-path="DATA_ESTADO"/>
+		<obj-attribute name="dataFimLocacao" type="java.util.Date" db-attribute-path="DATA_FIM_LOCACAO"/>
+		<obj-attribute name="dataInicioLocacao" type="java.util.Date" db-attribute-path="DATA_INICIO_LOCACAO"/>
+		<obj-attribute name="dataNegocio" type="java.util.Date" db-attribute-path="DATA_NEGOCIO"/>
+		<obj-attribute name="dataNotificacao" type="java.util.Date" db-attribute-path="DATA_NOTIFICACAO"/>
+		<obj-attribute name="dataPagamento" type="java.util.Date" db-attribute-path="DATA_PAGAMENTO"/>
+		<obj-attribute name="dataPedido" type="java.util.Date" db-attribute-path="DATA_PEDIDO"/>
+		<obj-attribute name="dataPublicacao" type="java.util.Date" db-attribute-path="DATA_PUBLICACAO"/>
+		<obj-attribute name="descricaoAcerto" type="java.lang.String" db-attribute-path="DESCRICAO_ACERTO"/>
+		<obj-attribute name="descritivoTribunal" type="java.lang.String" db-attribute-path="DESCRITIVO_TRIBUNAL"/>
+		<obj-attribute name="docConfirmacao" type="java.lang.String" db-attribute-path="DOC_CONFIRMACAO"/>
+		<obj-attribute name="documentoArquivado" type="java.lang.Integer" db-attribute-path="DOCUMENTO_ARQUIVADO"/>
+		<obj-attribute name="estado" type="java.lang.Integer" db-attribute-path="ESTADO"/>
+		<obj-attribute name="id" type="java.lang.Integer" db-attribute-path="ID"/>
+		<obj-attribute name="isencaoPagamento" type="java.lang.String" db-attribute-path="ISENCAO_PAGAMENTO"/>
+		<obj-attribute name="marca" type="java.lang.String" db-attribute-path="MARCA"/>
+		<obj-attribute name="matricula" type="java.lang.String" db-attribute-path="MATRICULA"/>
+		<obj-attribute name="montantePenhora" type="java.lang.Double" db-attribute-path="MONTANTE_PENHORA"/>
+		<obj-attribute name="motivoSegundaVia" type="java.lang.String" db-attribute-path="MOTIVO_SEGUNDA_VIA"/>
+		<obj-attribute name="nProcesso" type="java.lang.String" db-attribute-path="N_PROCESSO"/>
+		<obj-attribute name="nomeAnterior" type="java.lang.String" db-attribute-path="NOME_ANTERIOR"/>
+		<obj-attribute name="numApresentacao" type="java.lang.Integer" db-attribute-path="NUM_APRESENTACAO"/>
+		<obj-attribute name="numApresentacaoRegisto" type="java.lang.Integer" db-attribute-path="NUM_APRESENTACAO_REGISTO"/>
+		<obj-attribute name="numConta" type="java.lang.Integer" db-attribute-path="NUM_CONTA"/>
+		<obj-attribute name="numPedido" type="java.lang.String" db-attribute-path="NUM_PEDIDO"/>
+		<obj-attribute name="numQuadro" type="java.lang.String" db-attribute-path="NUM_QUADRO"/>
+		<obj-attribute name="origemCertidao" type="java.lang.String" db-attribute-path="ORIGEM_CERTIDAO"/>
+		<obj-attribute name="quantiaHpa" type="java.lang.Double" db-attribute-path="QUANTIA_HPA"/>
+		<obj-attribute name="quantiaReserva" type="java.lang.Double" db-attribute-path="QUANTIA_RESERVA"/>
+		<obj-attribute name="quotaParteAdquirida" type="java.lang.String" db-attribute-path="QUOTA_PARTE_ADQUIRIDA"/>
+		<obj-attribute name="quotaPartePert" type="java.lang.String" db-attribute-path="QUOTA_PARTE_PERT"/>
+		<obj-attribute name="referenciaPagamento" type="java.lang.Long" db-attribute-path="REFERENCIA_PAGAMENTO"/>
+		<obj-attribute name="rentacar" type="java.lang.String" db-attribute-path="RENTACAR"/>
+		<obj-attribute name="tipoConfirmacao" type="java.lang.String" db-attribute-path="TIPO_CONFIRMACAO"/>
+		<obj-attribute name="tipoPedido" type="java.lang.String" db-attribute-path="TIPO_PEDIDO"/>
+		<obj-attribute name="tipoVeiculo" type="java.lang.String" db-attribute-path="TIPO_VEICULO"/>
+		<obj-attribute name="urgente" type="java.lang.String" db-attribute-path="URGENTE"/>
+		<obj-attribute name="valor" type="java.lang.Double" db-attribute-path="VALOR"/>
+		<obj-attribute name="valorAcerto" type="java.lang.Double" db-attribute-path="VALOR_ACERTO"/>
+		<obj-attribute name="valorAgravamento" type="java.lang.Double" db-attribute-path="VALOR_AGRAVAMENTO"/>
+		<obj-attribute name="valorImpostoSelo" type="java.lang.Double" db-attribute-path="VALOR_IMPOSTO_SELO"/>
+		<obj-attribute name="valorReducao" type="java.lang.Double" db-attribute-path="VALOR_REDUCAO"/>
+		<obj-attribute name="valorTotal" type="java.lang.Double" db-attribute-path="VALOR_TOTAL"/>
+		<obj-attribute name="valorUrgencia" type="java.lang.Double" db-attribute-path="VALOR_URGENCIA"/>
+	</obj-entity>
+	<obj-entity name="VoRefMbPedido" className="novabase.itij.autoonline.data.VoRefMbPedido" dbEntityName="VO_REF_MB_PEDIDO">
+		<obj-attribute name="alteradoEm" type="java.util.Date" db-attribute-path="ALTERADO_EM"/>
+		<obj-attribute name="alteradoPor" type="java.lang.String" db-attribute-path="ALTERADO_POR"/>
+		<obj-attribute name="criadoEm" type="java.util.Date" db-attribute-path="CRIADO_EM"/>
+		<obj-attribute name="criadoPor" type="java.lang.String" db-attribute-path="CRIADO_POR"/>
+		<obj-attribute name="data" type="java.util.Date" db-attribute-path="DATA"/>
+		<obj-attribute name="dataLimite" type="java.util.Date" db-attribute-path="DATA_LIMITE"/>
+		<obj-attribute name="dataPagamento" type="java.util.Date" db-attribute-path="DATA_PAGAMENTO"/>
+		<obj-attribute name="entidade" type="java.lang.String" db-attribute-path="ENTIDADE"/>
+		<obj-attribute name="estado" type="java.lang.String" db-attribute-path="ESTADO"/>
+		<obj-attribute name="idReferencia" type="java.lang.String" db-attribute-path="ID_REFERENCIA"/>
+		<obj-attribute name="referencia" type="java.lang.String" db-attribute-path="REFERENCIA"/>
+		<obj-attribute name="valor" type="java.lang.Double" db-attribute-path="VALOR"/>
+		<obj-attribute name="valorPago" type="java.lang.Double" db-attribute-path="VALOR_PAGO"/>
+	</obj-entity>
+	<obj-entity name="VoSuprimentos" className="novabase.itij.autoonline.data.VoSuprimentos" dbEntityName="VO_SUPRIMENTOS">
+		<obj-attribute name="alteradoEm" type="java.util.Date" db-attribute-path="ALTERADO_EM"/>
+		<obj-attribute name="alteradoPor" type="java.lang.String" db-attribute-path="ALTERADO_POR"/>
+		<obj-attribute name="criadoEm" type="java.util.Date" db-attribute-path="CRIADO_EM"/>
+		<obj-attribute name="criadoPor" type="java.lang.String" db-attribute-path="CRIADO_POR"/>
+		<obj-attribute name="idPedido" type="java.lang.Integer" db-attribute-path="ID_PEDIDO"/>
+		<obj-attribute name="idSuprimento" type="java.lang.Integer" db-attribute-path="ID_SUPRIMENTO"/>
+	</obj-entity>
+        <obj-entity name="ArtigosV" className="novabase.itij.autoonline.data.views.ArtigosV" dbEntityName="ARTIGOS_V">
+                <obj-attribute name="id" type="java.lang.Integer" db-attribute-path="ID"/>
+                <obj-attribute name="numPedido" type="java.lang.String" db-attribute-path="NUM_PEDIDO"/>
+                <obj-attribute name="tipoPedido" type="java.lang.String" db-attribute-path="TIPO_PEDIDO"/>
+                <obj-attribute name="compostoCom" type="java.lang.String" db-attribute-path="COMPOSTO_COM"/>
+                <obj-attribute name="tipoVeiculo" type="java.lang.String" db-attribute-path="TIPO_VEICULO"/>
+                <obj-attribute name="dataPedido" type="java.util.Date" db-attribute-path="DATA_PEDIDO"/>
+                <obj-attribute name="dataNegocio" type="java.util.Date" db-attribute-path="DATA_NEGOCIO"/>
+                <obj-attribute name="valorTotal" type="java.lang.Double" db-attribute-path="VALOR_TOTAL"/>
+                <obj-attribute name="dataVigorArtigo" type="java.lang.String" db-attribute-path="DATA_VIGOR_ARTIGO"/>
+                <obj-attribute name="valor" type="java.lang.Double" db-attribute-path="VALOR"/>
+                <obj-attribute name="artigoEmolumento" type="java.lang.String" db-attribute-path="ARTIGO_EMOLUMENTO"/>
+                <obj-attribute name="valorReducao" type="java.lang.Double" db-attribute-path="VALOR_REDUCAO"/>
+                <obj-attribute name="artigoReducao" type="java.lang.String" db-attribute-path="ARTIGO_REDUCAO"/>
+                <obj-attribute name="valorAgravamento" type="java.lang.Double" db-attribute-path="VALOR_AGRAVAMENTO"/>
+                <obj-attribute name="artigoAgravamento" type="java.lang.String" db-attribute-path="ARTIGO_AGRAVAMENTO"/>
+        </obj-entity>
+	<db-relationship name="TO_VO_PEDIDOS_REGISTO" source="CHAVE_ACESSO" target="VO_PEDIDOS_REGISTO" toMany="false">
+		<db-attribute-pair source="NUM_PEDIDO" target="NUM_PEDIDO"/>
+	</db-relationship>
+	<db-relationship name="TO_FERIADOS" source="CONSERVATORIA" target="FERIADOS" toMany="true">
+		<db-attribute-pair source="CODIGO" target="COD_CONSERVATORIA"/>
+	</db-relationship>
+	<db-relationship name="untitledRel" source="CONSERVATORIA" target="UTILIZADORES" toMany="true">
+		<db-attribute-pair source="CODIGO" target="COD_CONSERVATORIA"/>
+	</db-relationship>
+	<db-relationship name="untitledRel1" source="CONSERVATORIA" target="VO_PEDIDOS_REGISTO" toMany="true">
+		<db-attribute-pair source="CODIGO" target="COD_CONSERVATORIA"/>
+	</db-relationship>
+	<db-relationship name="TO_CONSERVATORIA" source="FERIADOS" target="CONSERVATORIA" toMany="false">
+		<db-attribute-pair source="COD_CONSERVATORIA" target="CODIGO"/>
+	</db-relationship>
+	<db-relationship name="TO_CONSERVATORIA" source="UTILIZADORES" target="CONSERVATORIA" toMany="false">
+		<db-attribute-pair source="COD_CONSERVATORIA" target="CODIGO"/>
+	</db-relationship>
+	<db-relationship name="TO_VO_PEDIDOS_REGISTO" source="VO_CENTRO_ARBITRAL" target="VO_PEDIDOS_REGISTO" toMany="true">
+		<db-attribute-pair source="NUM_PEDIDO" target="NUM_PEDIDO"/>
+	</db-relationship>
+	<db-relationship name="TO_VO_PEDIDOS_REGISTO" source="VO_DOCUMENTOS" target="VO_PEDIDOS_REGISTO" toMany="false">
+		<db-attribute-pair source="NUM_PEDIDO" target="NUM_PEDIDO"/>
+	</db-relationship>
+	<db-relationship name="TO_VO_PEDIDOS_REGISTO" source="VO_EMISSAO_FACTURA" target="VO_PEDIDOS_REGISTO" toMany="false">
+		<db-attribute-pair source="NUM_PEDIDO_FK" target="NUM_PEDIDO"/>
+	</db-relationship>
+	<db-relationship name="TO_VO_PEDIDOS_REGISTO" source="VO_INTERVENIENTES" target="VO_PEDIDOS_REGISTO" toMany="true">
+		<db-attribute-pair source="NUM_PEDIDO" target="NUM_PEDIDO"/>
+	</db-relationship>
+	<db-relationship name="TO_CONSERVATORIA" source="VO_PEDIDOS_REGISTO" target="CONSERVATORIA" toMany="false">
+		<db-attribute-pair source="COD_CONSERVATORIA" target="CODIGO"/>
+	</db-relationship>
+	<db-relationship name="untitledRel" source="VO_PEDIDOS_REGISTO" target="VO_INTERVENIENTES" toMany="true">
+		<db-attribute-pair source="NUM_PEDIDO" target="NUM_PEDIDO"/>
+	</db-relationship>
+	<db-relationship name="untitledRel1" source="VO_PEDIDOS_REGISTO" target="VO_REF_MB_PEDIDO" toMany="false">
+		<db-attribute-pair source="ID_REF_MB" target="ID"/>
+	</db-relationship>
+	<db-relationship name="untitledRel2" source="VO_PEDIDOS_REGISTO" target="CHAVE_ACESSO" toMany="false">
+		<db-attribute-pair source="NUM_PEDIDO" target="NUM_PEDIDO"/>
+	</db-relationship>
+	<db-relationship name="untitledRel3" source="VO_PEDIDOS_REGISTO" target="VO_CENTRO_ARBITRAL" toMany="false">
+		<db-attribute-pair source="NUM_PEDIDO" target="NUM_PEDIDO"/>
+	</db-relationship>
+	<db-relationship name="untitledRel4" source="VO_PEDIDOS_REGISTO" target="VO_DOCUMENTOS" toMany="true">
+		<db-attribute-pair source="NUM_PEDIDO" target="NUM_PEDIDO"/>
+	</db-relationship>
+	<db-relationship name="untitledRel5" source="VO_PEDIDOS_REGISTO" target="VO_EMISSAO_FACTURA" toMany="false">
+		<db-attribute-pair source="NUM_PEDIDO" target="NUM_PEDIDO_FK"/>
+	</db-relationship>
+	<db-relationship name="VO_PEDIDOS_REGISTO_ARRAY" source="VO_REF_MB_PEDIDO" target="VO_PEDIDOS_REGISTO" toMany="true">
+		<db-attribute-pair source="ID" target="ID_REF_MB"/>
+	</db-relationship>
+	<db-relationship name="TO_VO_PEDIDOS_REGISTO" source="VO_SUPRIMENTOS" target="VO_PEDIDOS_REGISTO" toMany="false">
+		<db-attribute-pair source="ID_PEDIDO" target="ID"/>
+	</db-relationship>
+	<db-relationship name="SUPRIMENTOS_ARRAY" source="VO_PEDIDOS_REGISTO" target="VO_SUPRIMENTOS" toMany="true">
+		<db-attribute-pair source="ID" target="ID_PEDIDO"/>
+	</db-relationship>
+	<db-relationship name="TO_VO_PEDIDOS_SUPRIMENTO" source="VO_SUPRIMENTOS" target="VO_PEDIDOS_REGISTO" toMany="false">
+		<db-attribute-pair source="ID_SUPRIMENTO" target="ID"/>
+	</db-relationship>
+	<db-relationship name="TO_VO_SUPRIMENTO" source="VO_PEDIDOS_REGISTO" target="VO_SUPRIMENTOS" toMany="false">
+		<db-attribute-pair source="ID" target="ID_SUPRIMENTO"/>
+	</db-relationship>
+	<obj-relationship name="ChaveAcessoToPedido" source="ChaveAcesso" target="VoPedidosRegisto" db-relationship-path="TO_VO_PEDIDOS_REGISTO"/>
+	<obj-relationship name="toFeriados" source="Conservatoria" target="Feriados" db-relationship-path="TO_FERIADOS"/>
+	<obj-relationship name="untitledRel" source="Conservatoria" target="Utilizadores" db-relationship-path="untitledRel"/>
+	<obj-relationship name="untitledRel1" source="Conservatoria" target="VoPedidosRegisto" db-relationship-path="untitledRel1"/>
+	<obj-relationship name="toConservatoria" source="Feriados" target="Conservatoria" db-relationship-path="TO_CONSERVATORIA"/>
+	<obj-relationship name="UtilizadorToConservatoria" source="Utilizadores" target="Conservatoria" db-relationship-path="TO_CONSERVATORIA"/>
+	<obj-relationship name="CentroArbitralFromPedido" source="VoCentroArbitral" target="VoPedidosRegisto" db-relationship-path="TO_VO_PEDIDOS_REGISTO"/>
+	<obj-relationship name="DocumentoFromPedido" source="VoDocumentos" target="VoPedidosRegisto" db-relationship-path="TO_VO_PEDIDOS_REGISTO"/>
+	<obj-relationship name="EmissaoFacturaToPedido" source="VoEmissaoFactura" target="VoPedidosRegisto" db-relationship-path="TO_VO_PEDIDOS_REGISTO"/>
+	<obj-relationship name="IntervenienteFromPedido" source="VoIntervenientes" target="VoPedidosRegisto" db-relationship-path="TO_VO_PEDIDOS_REGISTO"/>
+	<obj-relationship name="PedidoToCentroArbitral" source="VoPedidosRegisto" target="VoCentroArbitral" db-relationship-path="untitledRel3"/>
+	<obj-relationship name="PedidoToChaveAcesso" source="VoPedidosRegisto" target="ChaveAcesso" db-relationship-path="untitledRel2"/>
+	<obj-relationship name="PedidoToConservatorias" source="VoPedidosRegisto" target="Conservatoria" db-relationship-path="TO_CONSERVATORIA"/>
+	<obj-relationship name="PedidoToDocumentos" source="VoPedidosRegisto" target="VoDocumentos" db-relationship-path="untitledRel4"/>
+	<obj-relationship name="PedidoToEmissaoFactura" source="VoPedidosRegisto" target="VoEmissaoFactura" db-relationship-path="untitledRel5"/>
+	<obj-relationship name="PedidoToIntervenientes" source="VoPedidosRegisto" target="VoIntervenientes" db-relationship-path="untitledRel"/>
+	<obj-relationship name="PedidoToRefMb" source="VoPedidosRegisto" target="VoRefMbPedido" db-relationship-path="untitledRel1"/>
+	<obj-relationship name="RefMbToPedido" source="VoRefMbPedido" target="VoPedidosRegisto" db-relationship-path="VO_PEDIDOS_REGISTO_ARRAY"/>
+	<obj-relationship name="PedidoToSuprimentoPedidos" source="VoPedidosRegisto" target="VoSuprimentos" db-relationship-path="SUPRIMENTOS_ARRAY"/>
+	<obj-relationship name="PedidoFromSuprimentoPedido" source="VoSuprimentos" target="VoPedidosRegisto" db-relationship-path="TO_VO_PEDIDOS_REGISTO"/>
+	<obj-relationship name="SuprimentoFromSuprimentoPedido" source="VoSuprimentos" target="VoPedidosRegisto" db-relationship-path="TO_VO_PEDIDOS_SUPRIMENTO"/>
+	<obj-relationship name="SuprimentoToSuprimentoPedido" source="VoPedidosRegisto" target="VoSuprimentos" db-relationship-path="TO_VO_SUPRIMENTO"/>
+	<query name="Certidoes" factory="org.apache.cayenne.map.SQLTemplateBuilder" root="data-map" root-name="AutoOnlineMap">
+		<property name="cayenne.GenericSelectQuery.fetchingDataRows" value="true"/>
+		<sql><![CDATA[select distinct estado, count(*) num_certidoes
+from vo_pedidos_registo 
+where tipo_pedido='C' and DATA_PEDIDO > #bind($inicio 'TIMESTAMP') and DATA_PEDIDO < #bind($fim 'TIMESTAMP')
+group by estado]]></sql>
+	</query>
+	<query name="Contabilidade" factory="org.apache.cayenne.map.SQLTemplateBuilder" root="data-map" root-name="AutoOnlineMap">
+		<property name="cayenne.GenericSelectQuery.fetchingDataRows" value="true"/>
+		<sql><![CDATA[select c.nome nome, p.TIPO_PEDIDO tipo, sum(p.valor_total) valor, count(*) num_pedidos
+from vo_pedidos_registo p, conservatoria c
+where p.COD_CONSERVATORIA = c.CODIGO 
+and p.DATA_PUBLICACAO >= #bind($inicio 'TIMESTAMP') and p.DATA_PUBLICACAO <= #bind($fim 'TIMESTAMP')
+and p.ESTADO NOT IN (0,1) group by c.nome, p.tipo_pedido
+union
+select c.nome nome, 'ALL', 0, count(*) num_pedidos_total
+from vo_pedidos_registo p, conservatoria c
+where p.COD_CONSERVATORIA = c.CODIGO 
+and p.DATA_PUBLICACAO >= #bind($inicio 'TIMESTAMP') and p.DATA_PUBLICACAO <= #bind($fim 'TIMESTAMP')
+and p.ESTADO NOT IN (0,1) group by c.nome
+]]></sql>
+	</query>
+	<query name="CreateBackupTableDistribuicao" factory="org.apache.cayenne.map.SQLTemplateBuilder" root="data-map" root-name="AutoOnlineMap">
+		<property name="cayenne.GenericSelectQuery.fetchingDataRows" value="true"/>
+		<sql><![CDATA[begin
+ execute immediate 'INSERT INTO DISTRIBUICAO_BACKUP SELECT * FROM DISTRIBUICAO';
+end;]]></sql>
+	</query>
+	<query name="CreateDocumentPath" factory="org.apache.cayenne.map.SQLTemplateBuilder" root="data-map" root-name="AutoOnlineMap">
+		<property name="cayenne.GenericSelectQuery.fetchingDataRows" value="true"/>
+		<sql><![CDATA[SELECT TO_CHAR(ID_COD_DOCUMENTO.NEXTVAL) ID FROM DUAL]]></sql>
+	</query>
+	<query name="CreateFilePath" factory="org.apache.cayenne.map.SQLTemplateBuilder" root="data-map" root-name="AutoOnlineMap">
+		<property name="cayenne.GenericSelectQuery.fetchingDataRows" value="true"/>
+		<sql><![CDATA[SELECT TO_CHAR(ID_FILE_PATH.NEXTVAL) ID FROM DUAL]]></sql>
+	</query>
+	<query name="CreateNumPedido" factory="org.apache.cayenne.map.SQLTemplateBuilder" root="data-map" root-name="AutoOnlineMap">
+		<property name="cayenne.GenericSelectQuery.fetchingDataRows" value="true"/>
+		<sql><![CDATA[SELECT CONCAT(TO_CHAR(ID_VO_NUM_PEDIDO.NEXTVAL),CONCAT('/',TO_CHAR(SYSDATE,'YYYY'))) numPedido FROM DUAL]]></sql>
+	</query>
+	<query name="CreateSequence" factory="org.apache.cayenne.map.SQLTemplateBuilder" root="data-map" root-name="AutoOnlineMap">
+		<property name="cayenne.GenericSelectQuery.fetchingDataRows" value="true"/>
+		<sql><![CDATA[CREATE SEQUENCE ID_VO_NUM_PEDIDO INCREMENT BY 1 START WITH 1 MAXVALUE 999999999999999999999999999 MINVALUE 1 CACHE 20]]></sql>
+	</query>
+	<query name="DropSequence" factory="org.apache.cayenne.map.SQLTemplateBuilder" root="data-map" root-name="AutoOnlineMap">
+		<property name="cayenne.GenericSelectQuery.fetchingDataRows" value="true"/>
+		<sql><![CDATA[DROP SEQUENCE ID_VO_NUM_PEDIDO]]></sql>
+	</query>
+</data-map>

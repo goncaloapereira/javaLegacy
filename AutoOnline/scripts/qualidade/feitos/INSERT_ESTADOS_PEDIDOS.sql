@@ -1,0 +1,12 @@
+call dbms_application_info.set_client_info('_ANONIMO_');
+
+INSERT INTO CODIGOS (CODIGO, TIPO, ESTADO, DESCRICAO, ORDEM)
+VALUES (7, 'EP', 'A', 'Correctivo', 8);
+
+INSERT INTO CODIGOS (CODIGO, TIPO, ESTADO, DESCRICAO, ORDEM)
+VALUES (8, 'EP', 'A', 'Notificado', 9);
+
+INSERT INTO CODIGOS (CODIGO, TIPO, ESTADO, DESCRICAO, ORDEM)
+VALUES (9, 'EP', 'A', 'Apresentado', 10);
+
+COMMIT;

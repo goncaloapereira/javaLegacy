@@ -1,0 +1,2 @@
+Manifest-Version: 10.17.0
+Class-Path: 

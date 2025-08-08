@@ -1,0 +1,161 @@
+.corpo {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 11px;
+	font-style: normal;
+	text-decoration: none;
+	width: 600px;
+}
+.headerleft {
+	float: left;
+	width: 400px;
+	height: 350px;
+}
+.headerright {
+	float: right;
+	width: 200px;
+	height: 350px;
+}
+.main {
+	width: 600px;
+	float: left;
+}
+
+.corpo .main hr {
+	color: #0000FF;
+	margin-left: 20px;
+}
+
+.logo {
+	top: 0px;
+}
+
+.title1 {
+	font-size: 13px;
+	color: #0000FF;
+	background-color: #FFFF00;
+	vertical-align: top;
+	font-weight: bolder;
+	padding: 4px;
+}
+.title2 {
+	font-size: 13px;
+	font-weight: bolder;
+	color: #0000FF;
+	background-color: #FFFF00;
+	margin-top: 20px;
+	margin-bottom: 20px;
+	padding: 4px;
+	width: 380px;
+	background-repeat: repeat-x;
+	float: left;
+}
+
+.corpo .headerleft .logo img {
+	margin-left: 20px;
+}
+.title3 {
+	font-size: 13px;
+	font-weight: bolder;
+	color: #FFFF00;
+	background-color: #0000FF;
+	margin-top: 2px;
+	margin-bottom: 20px;
+	padding: 4px;
+	width: 380px;
+	background-repeat: repeat-x;
+	float: left;
+}
+body {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 10px;
+	font-style: normal;
+	color: #0000FF;
+}
+.yellowstrip {
+	background-color: #FFFF00;
+	background-repeat: repeat-x;
+	width: 200px;
+	float: left;
+	height: 5px;
+}
+.despacho {
+	background-color: #D0E8E8;
+	height: 300px;
+	width: 200px;
+	margin-top: 5px;
+}
+.corpo .headerright .despacho hr {
+	margin-top: 160px;
+	margin-right: 5px;
+	margin-left: 5px;
+	color: #0000FF;
+}
+.rubrica {
+	text-align: center;
+	font-size: 9px;
+	margin-top: -5px;
+}
+.corpo .main p {
+	padding-left: 10px;
+}
+
+
+.data1 {
+	font-size: 9px;
+	margin-top: 100px;
+	margin-bottom: 2px;
+	margin-left: 2px;
+}
+
+.data3 {
+	font-size: 9px;
+	margin-top: 80px;
+	margin-bottom: 2px;
+	margin-left: 20px;
+}
+
+
+.title4 {
+	font-size: 14px;
+	font-weight: bolder;
+	color: #FFFF00;
+	background-color: #0000FF;
+	width: 200px;
+	background-repeat: repeat-x;
+	float: left;
+	text-align: center;
+}
+.data2 {
+	font-size: 9px;
+	margin-bottom: 2px;
+	margin-left: 2px;
+	text-align: center;
+	margin-top: 0px;
+}
+.title5 {
+
+	font-size: 13px;
+	font-weight: bolder;
+	color: #FFFF00;
+	background-color: #0000FF;
+	margin-top: 2px;
+	margin-bottom: 28px;
+	padding: 4px;
+	width: 600px;
+	background-repeat: repeat-x;
+	float: left;
+}
+
+.line {
+	height: 11px;
+}
+
+.pmarginleft{
+	margin-left: 10px;
+}
+
+@media print {
+	p.underline {
+		display: none;
+	}
+}

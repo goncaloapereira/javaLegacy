@@ -1,0 +1,90 @@
+<!-- -------------------------------------------- BEGIN TEMPLATE ---------------------------------------------- -->
+
+<div style="text-decoration: none; width: 500pt;">
+
+
+	<table style="border:none;" cellpadding="0" cellspacing="0">
+		<tr>
+			<td style="width:380pt; margin-right:30pt; text-align:left;">
+				<div style="top: 0px;">
+				
+					<span style="font-size: 9pt;color: #000099; background-color: #FFFF00; vertical-align: top; font-weight: bolder; padding: 2pt;">Requerimento</span>
+					<img src="http://localhost/AutoOnline/includes/images/logo_imtt.jpg" alt="logo" style="padding-left:100px;"/>		
+			</div>
+		
+		<p style="font-size: 9pt; font-weight: bold;color: #000099; background-color: #FFFF00;padding-bottom: 1pt; padding-left: 6pt; padding-top: 3pt">GERAL</p> <br/>
+		<p><br/><br/><br/></p>
+		<p>Preencher com letras MAIÚSCULAS</p>
+		<p style="font-size: 9pt;font-weight: bold;color: #FFFF00;background-color: #000099;padding-bottom: 1pt; padding-left: 6pt; padding-top: 3pt;">ASSUNTO</p> 
+		
+		<p>
+			<span style="border:1pt solid #000099; padding-left: 2pt; padding-right: 2pt; padding-top: 2pt">X</span><span style="padding-right: 60pt;">VEÍCULOS</span>
+			<span style="border:1pt solid #000099; padding-left: 2pt; padding-right: 4pt; padding-top: 2pt"> </span><span style="padding-right: 60pt;">CONDUTORES</span>
+			<span style="border:1pt solid #000099; padding-left: 2pt; padding-right: 4pt; padding-top: 2pt"> </span><span>CERTIDÕES</span>
+		</p>
+		
+		
+			</td>
+			<td style="width:120pt; text-align:center">
+<!--			<div style="float: right;width: 150;height:250;">
+		<span style="font-size: 2pt;background-color: #FFFF00;color:#FFFF00;padding-right: 80pt; padding-bottom: 2pt; padding-left: 2pt; padding-top: 2pt; height: 2;">DESPACHO</span><br/>-->
+		<p style="font-size: 9pt;font-weight: bold;color: #FFFF00;background-color: #000099;padding-bottom: 1pt; padding-left: 6pt; padding-top: 3pt;">DESPACHO</p>
+		<div style="font-size: 6pt; background-color: #E1F0F0; padding-left: 6pt; padding-top: 130pt">
+<!--		<div style="background-color: #C9E4E4;height: 175pt;width: 120pt;margin-top: 5px; margin-left:0pt">-->
+		<br/>
+
+		_______________________________<br/>
+		(RUBRICA)<br/>
+		
+		<p style="padding-top:20pt; background-color: #E1F0F0;">
+		Data:  ____ / ____ /________</p>
+<!--		</div>-->
+		
+		</div>
+		<p style="font-size: 6pt;margin-bottom: 2px;margin-left: 2px;text-align: center;margin-top: 0px;">ÁREA RESERVADA AOS SERVIÇOS</p>
+		
+<!--	</div> -->
+			</td>
+		</tr>
+	
+	</table>
+
+
+	
+	
+	
+	
+
+	<div style="width: 500pt;float: left;">
+	<p style="font-size: 9pt;font-weight: bold;color: #FFFF00;background-color: #000099;padding-bottom: 1pt; padding-left: 6pt; padding-top: 3pt;">REQUERENTE</p> 
+	<p>Nome: <span style="text-decoration:underline; color: #000000;">#NOME</span></p>
+	<p>Morada: <span style="text-decoration:underline; color: #000000;">#MORADA</span></p>
+	<p>Código Postal: <span style="text-decoration:underline; color: #000000;">#CODPOSTAL4-#CODPOSTAL3 #LOCALIDADE</span>
+	<span style="padding-left:30pt">NIF: </span><span style="text-decoration:underline; color: #000000;">#NIF</span></p>
+	<p>Documento de Identificação: <span style="text-decoration:underline; color: #000000;">#TIPODOCID</span>
+	<span style="padding-left:30pt">Nº: </span><span style="text-decoration:underline; color: #000000;">#NUMDOCID</span></p>
+	<p>Data: </span><span style="text-decoration:underline; color: #000000;">#DATA</span><span style="padding-left:30pt">Requerimento entregue via Site Automóvel Online tendo sido autenticada a pessoa que submeteu o pedido</span></p>
+<br/>
+	<p style="font-size: 9pt;font-weight: bold;color: #FFFF00;background-color: #000099;padding-bottom: 1pt; padding-left: 6pt; padding-top: 3pt;">PRETENSÃO</p> 
+	<p>Pedido de apreensão do veículo de matrícula <span style="font-weight: bold;">#MATRICULA</span> por falta de regularização da propriedade no prazo legal, nos termos do artigo 162.º nº 1 alínea e) do Código da Estrada</p><br/>	
+
+	<p style="font-size: 9pt;font-weight: bold;color: #FFFF00;background-color: #000099;padding-bottom: 1pt; padding-left: 6pt; padding-top: 3pt;">FIM A QUE SE DESTINA</p> <br/>
+	<p>________________________________________________________________________________________________________________________________</p>
+	<p>________________________________________________________________________________________________________________________________</p>
+
+	<br/>
+	<p style="font-size: 9pt;font-weight: bold;color: #FFFF00;background-color: #000099; padding-bottom: 1pt; padding-left: 6pt; padding-top: 3pt;">OBSERVAÇÕES</p><br/> 
+	<p>________________________________________________________________________________________________________________________________</p>
+	<p>________________________________________________________________________________________________________________________________</p>
+	<p>________________________________________________________________________________________________________________________________</p>
+	<p>________________________________________________________________________________________________________________________________</p>
+	<p>________________________________________________________________________________________________________________________________</p>
+	
+	<br/><p><br/></p>
+	<p style="margin-top: 50px;margin-bottom: 2px;margin-left: 2px;">Data  ____ / ____ /________<span style="padding-left:30pt">Assinatura: _______________________________________________________________</span></p>
+	
+	</div>
+</div>
+
+
+<!-- -------------------------------------------- END TEMPLATE ---------------------------------------------- -->

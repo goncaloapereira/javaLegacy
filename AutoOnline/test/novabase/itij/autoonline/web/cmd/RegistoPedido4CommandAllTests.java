@@ -1,0 +1,39 @@
+package novabase.itij.autoonline.web.cmd;
+
+import org.junit.runner.RunWith;
+import org.junit.runners.Suite;
+import org.junit.runners.Suite.SuiteClasses;
+
+@RunWith(Suite.class)
+@SuiteClasses({ RegistoPedido4Command_TIPO_ALTERACAOLOCACAO_Test.class,
+		RegistoPedido4Command_TIPO_ALTERACAOMORADA_Test.class,
+		RegistoPedido4Command_TIPO_ALTERACAONOME_MORADA_Test.class,
+		RegistoPedido4Command_TIPO_ALTERACAONOME_Test.class,
+		RegistoPedido4Command_TIPO_CANCELAMENTOHIPOTECA_Test.class,
+		RegistoPedido4Command_TIPO_CANCELAMENTOPENHORA_Test.class,
+		RegistoPedido4Command_TIPO_CANCELAMENTOREGISTOACCAO_Test.class,
+		RegistoPedido4Command_TIPO_COMPRAVENDA_CANCELAMENTOHIPOTECA_Test.class,
+		RegistoPedido4Command_TIPO_COMPRAVENDA_EXTINCAOLOCACAO_Test.class,
+		RegistoPedido4Command_TIPO_COMPRAVENDA_EXTINCAORESERVA_Test.class,
+		RegistoPedido4Command_TIPO_COMPRAVENDA_HIPOTECAVOLUNTARIA_Test.class,
+		RegistoPedido4Command_TIPO_COMPRAVENDA_LOCACAO_Test.class,
+		RegistoPedido4Command_TIPO_COMPRAVENDA_RESERVA_Test.class,
+		RegistoPedido4Command_TIPO_COMPRAVENDA_Test.class,
+		RegistoPedido4Command_TIPO_DECISAOJUDICIAL_Test.class,
+		RegistoPedido4Command_TIPO_EXTINCAOLOCACAO_Test.class,
+		RegistoPedido4Command_TIPO_EXTINCAORESERVA_Test.class,
+		RegistoPedido4Command_TIPO_HIPOTECAJUDICIAL_Test.class,
+		RegistoPedido4Command_TIPO_HIPOTECALEGAL_Test.class,
+		RegistoPedido4Command_TIPO_HIPOTECAVOLUNTARIA_Test.class,
+		RegistoPedido4Command_TIPO_LOCACAO_Test.class,
+		RegistoPedido4Command_TIPO_REGISTOACCAO_Test.class,
+		RegistoPedido4Command_TIPO_SEGUNDAVIAMATRICULA_Test.class,
+		RegistoPedido4Command_TIPO_TRANSMISSAODOACAO_Test.class,
+		RegistoPedido4Command_TIPO_TRANSMISSAOFUSAO_Test.class,
+		RegistoPedido4Command_TIPO_TRANSMISSAOLOCACAO_LOCADOR_Test.class,
+		RegistoPedido4Command_TIPO_TRANSMISSAOLOCACAO_LOCATARIO_Test.class,
+		RegistoPedido4Command_TIPO_TRANSMISSAOPARTILHADIVORCIO_Test.class,
+		RegistoPedido4Command_TIPO_TRANSMISSAOPARTILHAHERANCA_Test.class })
+public class RegistoPedido4CommandAllTests {
+
+}

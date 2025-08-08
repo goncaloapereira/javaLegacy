@@ -1,0 +1,90 @@
+		<%@page import="application.properties.Constants"%>
+<div class="break"></div>
+		<h2>Valor Pagamento</h2>
+		<div class="corpo_coluna">
+             Emolumento
+             <br/>
+             <span class="label">
+             <% if (pedidoActo2!=null && pedidoActo2.getValor()!=null && pedido.getValor()!=null){ %>
+             	<%=Utils.formatMoneyValues(pedido.getValor() + pedidoActo2.getValor()) %> &euro;
+             <% } else if(pedido.getValor()!=null) { %>
+             	<%=Utils.formatMoneyValues(pedido.getValor()) %> &euro;
+             <% } else if(pedidoActo2!=null && pedidoActo2.getValor()!=null){%>
+             	<%=Utils.formatMoneyValues(pedidoActo2.getValor()) %> &euro;
+             <%} %>
+             </span>
+		</div>
+		<div class="corpo_coluna">
+             Agravamento
+             <br/>
+             <span class="label">
+             <% if (pedidoActo2!=null && pedidoActo2.getValorAgravamento()!=null && pedido.getValorAgravamento()!=null) { %>
+             	<%=Utils.formatMoneyValues(pedido.getValorAgravamento() + pedidoActo2.getValorAgravamento()) %> &euro;
+             <% }else if(pedido.getValorAgravamento()!=null){ %>
+             	<%=Utils.formatMoneyValues(pedido.getValorAgravamento()) %> &euro;
+             <% } else if(pedidoActo2!=null && pedidoActo2.getValorAgravamento()!=null){%>
+                <%=Utils.formatMoneyValues(pedidoActo2.getValorAgravamento()) %> &euro;
+             <%} %>
+             </span>
+		</div>
+		<!-- <div class="corpo_coluna">
+             Urgência
+             <br/>
+             <span class="label"><%//=pedido.getValorUrgente(true)%> &euro;</span>
+		</div> -->
+		<br class="break"/>
+		<br/>
+		<div class="corpo_coluna">
+             Redução Online
+             <br/>
+             <span class="label">
+             <% if (pedidoActo2!=null && pedidoActo2.getValorReducao()!=null && pedido.getValorReducao()!=null) { %>
+             	<%=Utils.formatMoneyValues(pedido.getValorReducao() + pedidoActo2.getValorReducao()) %> &euro;
+             <% }else if(pedido.getValorReducao()!=null){ %>
+             	<%=Utils.formatMoneyValues(pedido.getValorReducao()) %> &euro;
+             <% } else if(pedidoActo2!=null && pedidoActo2.getValorReducao()!=null){%>
+                <%=Utils.formatMoneyValues(pedidoActo2.getValorReducao()) %> &euro;
+             <%} %>
+             </span>
+		</div>
+		<div class="corpo_coluna">
+             Imposto do selo
+             <br/>
+             <span class="label">            
+             <% if (pedidoActo2!=null && pedidoActo2.getValorImpostoSelo()!=null && pedido.getValorImpostoSelo()!=null) { %>
+             	<%=Utils.formatMoneyValues(pedido.getValorImpostoSelo() + pedidoActo2.getValorImpostoSelo()) %> &euro;
+             <% }else if(pedido.getValorReducao()!=null){ %>
+             	<%=Utils.formatMoneyValues(pedido.getValorImpostoSelo()) %> &euro;
+             <% } else if(pedidoActo2!=null && pedidoActo2.getValorImpostoSelo()!=null){%>
+                <%=Utils.formatMoneyValues(pedidoActo2.getValorImpostoSelo()) %> &euro;
+             <%} %>
+             </span>
+		</div>
+		<div class="corpo_coluna">
+             Custo Total
+             <br/>
+             <span class="label">
+             <% if (pedidoActo2!=null && pedidoActo2.getValorTotal()!=null && pedido.getValorTotal()!=null) { %>
+             	<%=Utils.formatMoneyValues(pedido.getValorTotal() + pedidoActo2.getValorTotal()) %> &euro;
+             <% }else if(pedido.getValorTotal()!=null){ %>
+             	<%=Utils.formatMoneyValues(pedido.getValorTotal()) %> &euro;
+             <% } else if(pedidoActo2!=null && pedidoActo2.getValorTotal()!=null){%>
+                <%=Utils.formatMoneyValues(pedidoActo2.getValorTotal()) %> &euro;
+             <%} %>
+             </span>
+		</div>
+		<div class="corpo_coluna">
+	    	Valor Pago
+	        <br/>
+	        <span class="label"><%=Utils.formatMoneyValues(refMb.getValorPago())%> &euro;</span>
+	        <input type="hidden" id="valor_pago" name="valor_pago" value="<%=Utils.formatMoneyValues(refMb.getValorPago())%>" />
+		</div>
+		<br class="break"/><br/>
+		<%if(Constants.TIPO_REGISTOINICIAL.equals(pedido.getTipoPedido())){ %>
+			* O Valor Pago indicado refere-se ao lote de matrículas introduzido.
+			<br class="break"/><br/>
+		<%} else if(Constants.TIPO_SUPRIMENTO.equals(pedido.getTipoPedido())){ %>
+			* O Valor Pago indicado refere-se ao conjunto de pedidos de suprimento dos dois actos em caso de pedidos compostos.
+			<br class="break"/><br/>
+		<%} %>
+		

@@ -1,0 +1,17 @@
+HOWTO: Passagem a Qualidade
+
+* Parar Servidor no Eclipse;
+* Refresh VSS do projecto, tendo em conta que não existem ficheiros Checked por nenhum membro;
+* Renomear os ficheiros 'autoonline.properties' (src.application.properties) e 'context.xml' (WebContent/META-INF)
+* Export - WAR file
+* Remote Desktop, máquina 10.0.129.68 (Novabase/password)
+	* Run - "Máquina Virtual Local"
+	* Copiar WAR file de "Máquina Virtual Local" para D:\Passagens para Testes (10.0.129.68)
+	* Copiar WAR file para D:\Passagens para Testes\Autoonline (10.0.129.68), acrescentando ao nome do ficheiro a data e hora
+	* Tomcat Manager (admin/admin)
+	* Undeploy Autoonline
+	* Services - Stop tomcat service
+	* Apagar pasta 'Autoonline' de C:\Program Files\Apache...\webapps
+	* Apagar pasta 'Autoonline' de C:\Program Files\Apache...\work\Catalina\localhost
+	* Colar WAR file na pasta C:\Program Files\Apache...\webapps
+	* Services - Start tomcat service

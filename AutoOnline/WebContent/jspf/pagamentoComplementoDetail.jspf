@@ -1,0 +1,53 @@
+<%@page import="novabase.itij.autoonline.Apr"%>
+<%@page import="java.util.List"%>
+<%@page import="java.util.ArrayList"%>
+<%@page import="java.util.Collections"%>
+<%@page import="novabase.itij.autoonline.data.VoSuprimentos"%>
+<%@page import="novabase.itij.autoonline.data.VoRefMbPedido"%>
+<%@page import="novabase.itij.autoonline.data.VoPedidosRegisto"%>
+<%@page import="novabase.itij.autoonline.data.VoSuprimentos.VoSuprimentosList"%>
+
+<%
+	VoSuprimentosList complementos = new VoSuprimentosList();
+	VoSuprimentosList complementosPedido = pedido.getPedidoToSuprimentos();
+	if(complementosPedido!=null) complementos.addAll(complementosPedido); 
+	if(pedidoActo2 != null) {
+		complementosPedido = pedidoActo2.getPedidoToSuprimentos();
+		if(complementosPedido!=null) complementos.addAll(complementosPedido); 
+	}
+	Collections.sort(complementos);
+	if(complementos.size() > 0){ %>
+	<div class="break"></div>
+	<h2 id="lista_suprimentos">Complementos de Preparo</h2>
+	<div class="corpo_coluna">
+            <table class="detalhes" style="width:100%">
+			<tr>
+                            <td class="init_col" style="width: 10%">Nº Pedido</td>
+				<td style="width: 20%">Data</td>
+				<td style="width: 29%">Motivo</td>
+				<td style="width: 15%">Estado</td>
+				<td style="width: 13%;text-align:right">Custo Total</td>
+				<td style="width: 13%;text-align:right">Valor Pago</td>
+			</tr>
+		    <%  
+		    	for (VoPedidosRegisto suprimento: complementos.getComplementos()) {		    		
+		     		Double valorPago = 0d;
+		    		VoRefMbPedido suprimentoRefMb = suprimento.getPedidoToRefMb();
+		    		if(suprimentoRefMb != null) valorPago = suprimentoRefMb.getValorPago();                             
+                    %>
+                    <tr id="<%=suprimento.getNumPedido() %>" title="<%=suprimento.getPedidoBase().getTipoPedidoApr()%>" style="cursor:pointer" class="tooltip-row">
+				    <td class="init_col"><span class="label"><%=suprimento.getNumPedido() %></span></td>
+				    <td><span class="label"><%=Apr.nullToEmptyDatetime(suprimento.getCriadoEm()) %></span></td>
+                                    <td class="texto"><span class="label"><%=Apr.substringComment(suprimento)%></span></td>
+				    <td><span class="label"><%=suprimento.getEstadoAprTrd((String)session.getAttribute("language")) %></span></td>
+                                    <td style="text-align:right"><span class="label"><%=Utils.formatMoneyValues(suprimento.getValorTotal()) %> &euro;</span></td>
+				    <td style="text-align:right"><span class="label"><%=Utils.formatMoneyValues(valorPago) %> &euro;</span></td>
+				</tr>
+		    <%} %>
+		</table>
+	</div>
+	<br class="break"/><br/>
+	* O Valor Pago indicado refere-se à referência multibanco correspondente, que pode conter dois pedidos de complementos em caso de pedidos compostos.
+	<br class="break"/><br/>
+<%} %>
+

@@ -1,0 +1,375 @@
+-- ACTUALIZA BD V1.1.SQL
+
+--ALTER TABLE DUAOL1_USER.VO_PEDIDOS_REGISTO
+--ADD (TIPO_PEDIDO VARCHAR2(1 CHAR));
+
+call dbms_application_info.set_client_info('DUAOL1_USER');
+
+--UPDATE DUAOL1_USER.VO_PEDIDOS_REGISTO SET TIPO_PEDIDO = 'R';
+
+--ALTER TABLE DUAOL1_USER.VO_PEDIDOS_REGISTO
+--ADD (MONTANTE_PENHORA NUMBER(15,2));
+
+--ALTER TABLE DUAOL1_USER.VO_PEDIDOS_REGISTO
+--ADD (DESCRITIVO_TRIBUNAL VARCHAR2(160 CHAR));
+
+--ALTER TABLE DUAOL1_USER.VO_PEDIDOS_REGISTO
+--ADD (N_PROCESSO VARCHAR2(18 CHAR));
+
+--ALTER TABLE DUAOL1_USER.VO_PEDIDOS_REGISTO
+--ADD (DATA_PAGAMENTO DATE);
+
+--ALTER TABLE DUAOL1_USER.VO_PEDIDOS_REGISTO
+--ADD (REFERENCIA_PAGAMENTO NUMBER(12));
+
+--ALTER TABLE DUAOL1_USER.VO_PEDIDOS_REGISTO
+--ADD (ISENCAO_PAGAMENTO VARCHAR2(1 CHAR));
+
+--UPDATE VO_PEDIDOS_REGISTO SET TIPO_VEICULO='A' WHERE TIPO_VEICULO='V';
+
+--ALTER TABLE VO_PEDIDOS_REGISTO ADD (
+--  CONSTRAINT CHK_TIPO_VEICULO CHECK (TIPO_VEICULO='A' OR TIPO_VEICULO='R'));
+  
+--ALTER TABLE DUAOL1_USER.VO_PEDIDOS_REGISTO
+--  MODIFY (TIPO_PEDIDO   NOT NULL);
+  
+--ALTER TABLE DUAOL1_USER.VO_PEDIDOS_REGISTO
+--  MODIFY (DATA_NEGOCIO   NULL); 
+   
+--ALTER TABLE DUAOL1_USER.VO_PEDIDOS_REGISTO
+--  MODIFY (NUM_QUADRO   NULL);
+  
+--ALTER TABLE DUAOL1_USER.VO_PEDIDOS_REGISTO
+--  MODIFY (CONFIRMACAO_ONLINE   NULL);
+
+--ALTER TABLE DUAOL1_USER.VO_INTERVENIENTES
+--  MODIFY (NUM_DOC_ID   NULL);
+   
+--COMMIT;  
+/*
+CREATE TABLE DUAOL1_USER.VO_EMISSAO_FACTURA
+(
+  ID NUMBER NOT NULL,
+  NUM_PEDIDO_FK VARCHAR2(15) NOT NULL,
+  NOME VARCHAR2(160) NOT NULL,
+  COD_POSTAL4 VARCHAR2(4) NOT NULL,
+  COD_POSTAL3 VARCHAR2(3),
+  LOCALIDADE_POSTAL VARCHAR2(35),
+  MORADA VARCHAR2(60) NOT NULL,
+  NIF NUMBER NOT NULL,
+  CONSTRAINT PK_VO_EMISSAO_FACTURA PRIMARY KEY (ID )
+);
+*/
+/*
+CREATE SEQUENCE DUAOL1_USER.ID_VO_EMISSAO_FACTURA
+START WITH 1
+INCREMENT BY 1
+MINVALUE 1
+NOCACHE 
+NOCYCLE 
+NOORDER;
+*/
+/*
+CREATE OR REPLACE TRIGGER DUAOL1_USER.VO_EMISSAO_FACTURA_BF_INSERT
+BEFORE INSERT
+ON DUAOL1_USER.VO_EMISSAO_FACTURA 
+REFERENCING NEW AS NEW OLD AS OLD
+FOR EACH ROW
+DECLARE
+BEGIN
+SELECT ID_VO_EMISSAO_FACTURA.NEXTVAL
+INTO :NEW.ID
+FROM DUAL;
+EXCEPTION
+WHEN OTHERS
+THEN
+-- Consider logging the error and then re-raise
+RAISE;
+END;  
+*/
+-- ACTUALIZA BD V1.2
+
+ALTER TABLE DUAOL1_USER.CONSERVATORIA
+ADD LIMITE_PEDIDOS NUMBER;
+
+ALTER TABLE DUAOL1_USER.CONSERVATORIA
+ADD (TERM VARCHAR2(40 BYTE));
+
+ALTER TABLE DUAOL1_USER.VO_PEDIDOS_REGISTO
+  MODIFY (TIPO_VEICULO   NULL);
+
+CREATE TABLE CHAVE_ACESSO
+(
+  ID            NUMBER                          NOT NULL,
+  NUM_PEDIDO    VARCHAR2(15 BYTE)               NOT NULL,
+  DATA_INICIAL  DATE                            NOT NULL,
+  DATA_FINAL    DATE                            NOT NULL,
+  CHAVE         VARCHAR2(50 BYTE)               NOT NULL,
+  ACTIVA        VARCHAR2(1 BYTE)                NOT NULL,
+  CRIADO_EM     DATE                            NOT NULL,
+  CRIADO_POR    VARCHAR2(40 BYTE)               NOT NULL,
+  ALTERADO_EM   DATE                            NOT NULL,
+  ALTERADO_POR  VARCHAR2(40 BYTE)               NOT NULL
+);
+
+ALTER TABLE CHAVE_ACESSO ADD (
+  CONSTRAINT PK_CHAVE_ACESSO PRIMARY KEY (ID)
+    USING INDEX 
+    TABLESPACE DUAOL_DATA
+    PCTFREE    10
+    INITRANS   2
+    MAXTRANS   255
+    STORAGE    (
+                INITIAL          64K
+                MINEXTENTS       1
+                MAXEXTENTS       2147483645
+                PCTINCREASE      0
+                FREELISTS        1
+                FREELIST GROUPS  1
+               ));
+
+CREATE SEQUENCE DUAOL1_USER.ID_CHAVE_ACESSO
+  START WITH 1
+  MAXVALUE 99999999999999999999999
+  MINVALUE 1
+  NOCYCLE
+  NOCACHE
+  NOORDER;
+
+CREATE OR REPLACE TRIGGER CHAVE_ACESSO_BF_INSERT
+BEFORE INSERT
+ON CHAVE_ACESSO 
+REFERENCING NEW AS NEW OLD AS OLD
+FOR EACH ROW
+DECLARE
+BEGIN
+SELECT ID_CHAVE_ACESSO.NEXTVAL
+INTO :NEW.ID
+FROM DUAL;
+:NEW.CRIADO_EM := SYSDATE;
+:NEW.CRIADO_POR := USERENV ('client_info');
+:NEW.ALTERADO_EM := SYSDATE;
+:NEW.ALTERADO_POR := USERENV ('client_info');
+EXCEPTION
+WHEN OTHERS
+THEN
+-- Consider logging the error and then re-raise
+RAISE;
+END;
+/
+SHOW ERRORS;
+
+CREATE OR REPLACE TRIGGER CHAVE_ACESSO_BF_UPDATE
+BEFORE UPDATE
+ON CHAVE_ACESSO 
+REFERENCING NEW AS NEW OLD AS OLD
+FOR EACH ROW
+DECLARE
+BEGIN
+:NEW.ALTERADO_EM := SYSDATE;
+:NEW.ALTERADO_POR := USERENV ('client_info');
+EXCEPTION
+WHEN OTHERS
+THEN
+-- Consider logging the error and then re-raise
+RAISE;
+END;
+/
+SHOW ERRORS;
+
+CREATE OR REPLACE TRIGGER DUAOL1_USER.VO_PEDIDOS_REGISTO_BF_UPDATE
+BEFORE UPDATE
+ON DUAOL1_USER.VO_PEDIDOS_REGISTO 
+REFERENCING NEW AS NEW OLD AS OLD
+FOR EACH ROW
+DECLARE
+BEGIN
+:NEW.ALTERADO_EM := SYSDATE;
+:NEW.ALTERADO_POR := USERENV ('client_info');
+IF (:NEW.TIPO_PEDIDO = 'C') THEN
+   IF (:NEW.ESTADO = 2) THEN
+   	  :NEW.ESTADO := 4;
+	  :NEW.DATA_PUBLICACAO := SYSDATE;
+	  UPDATE CHAVE_ACESSO C SET C.DATA_INICIAL = SYSDATE, C.DATA_FINAL = SYSDATE + 183 WHERE C.NUM_PEDIDO = :NEW.NUM_PEDIDO;
+   END IF;
+END IF;
+EXCEPTION
+WHEN OTHERS
+THEN
+-- Consider logging the error and then re-raise
+RAISE;
+END;
+/
+SHOW ERRORS;
+
+COMMIT;
+
+
+
+-- CODIGO_REVENDEDOR.SQL
+
+INSERT INTO DUAOL1_USER.CODIGOS(CODIGO, TIPO, ESTADO, DESCRICAO, ORDEM ) VALUES(3, 'DO', 'A', 'Identificação Revendedor', 3); 
+
+COMMIT;
+
+
+
+
+-- DATA_APRESENTACAO.SQL
+
+ALTER TABLE DUAOL1_USER.VO_PEDIDOS_REGISTO
+ADD (DATA_APRESENTACAO DATE);
+
+COMMIT;
+
+
+
+
+-- DATA_NOTIFICACAO.SQL
+
+ALTER TABLE DUAOL1_USER.VO_PEDIDOS_REGISTO
+ADD (DATA_NOTIFICACAO DATE);
+
+COMMIT;
+
+
+
+
+-- INSERT_ESTADOS_PEDIDOS.SQL
+
+INSERT INTO CODIGOS (CODIGO, TIPO, ESTADO, DESCRICAO, ORDEM)
+VALUES (7, 'EP', 'A', 'Correctivo', 8);
+
+INSERT INTO CODIGOS (CODIGO, TIPO, ESTADO, DESCRICAO, ORDEM)
+VALUES (8, 'EP', 'A', 'Notificado', 9);
+
+INSERT INTO CODIGOS (CODIGO, TIPO, ESTADO, DESCRICAO, ORDEM)
+VALUES (9, 'EP', 'A', 'Apresentado', 10);
+
+COMMIT;
+
+
+
+
+-- ATRIBUI_CONSERVATORIA_PKG.sql
+
+CREATE OR REPLACE PACKAGE DUAOL1_USER.Atribui_Conservatoria_Pck AS
+
+PROCEDURE atribui_conservatoria_proc(p_num_pedido IN VARCHAR2);
+
+END Atribui_Conservatoria_Pck;
+/
+
+CREATE OR REPLACE PACKAGE BODY Atribui_Conservatoria_Pck AS
+
+PROCEDURE atribui_conservatoria_proc(p_num_pedido IN VARCHAR2)
+IS
+v_num_pedido_pendente VARCHAR2(15);
+v_matricula VARCHAR2(15);
+v_conservatoria_atribuida VARCHAR2(40);
+v_conservatoria VARCHAR2(40);
+v_conservatoria_eleita VARCHAR2(40);
+v_pedidos_conservatoria INT;
+v_min_pedidos INT;
+v_limite_pedidos NUMBER;
+v_pedidos_anteriores INT;
+v_total_pedidos INT;
+v_percentagem_utilizacao NUMBER;
+v_margem NUMBER;
+v_max_margem NUMBER;
+
+
+CURSOR c1 IS
+	SELECT C.CODIGO AS v_conservatoria, COUNT(P.NUM_PEDIDO) AS v_pedidos_conservatoria
+	FROM VO_PEDIDOS_REGISTO P RIGHT OUTER JOIN CONSERVATORIA C ON C.CODIGO = P.COD_CONSERVATORIA AND P.ESTADO NOT IN (3, 4, 5, 6) AND P.TIPO_PEDIDO != 'C'
+	GROUP BY C.CODIGO;
+
+BEGIN
+
+--dbms_output.put_line('INICIO');
+
+-- retirar a matricula do pedido
+SELECT P.MATRICULA INTO v_matricula
+FROM VO_PEDIDOS_REGISTO P
+WHERE P.NUM_PEDIDO = p_num_pedido;
+
+--dbms_output.put_line('MATRICULA: '|| v_matricula);
+
+-- verificar se o veiculo ja tem algum pedido pendente
+SELECT COUNT(*) INTO v_pedidos_anteriores
+FROM VO_PEDIDOS_REGISTO P
+WHERE P.MATRICULA = v_matricula
+AND P.ESTADO NOT IN (3, 4, 5, 6)
+AND P.NUM_PEDIDO != p_num_pedido;
+
+--dbms_output.put_line('NUMERO DE PEDIDOS ANTERIORES: '|| v_pedidos_anteriores);
+
+IF (v_pedidos_anteriores > 0) THEN
+-- atribui a conservatoria onde ja estava a ser tratado um pedido do mesmo veiculo
+BEGIN
+	--dbms_output.put_line('JA EXISTIA REGISTO!');
+	
+	SELECT P.COD_CONSERVATORIA INTO v_conservatoria_eleita
+	FROM VO_PEDIDOS_REGISTO P
+	WHERE P.MATRICULA = v_matricula
+	AND ROWNUM <= 1;
+	
+	--dbms_output.put_line('CONSERVATORIA ATRIBUIDA: '||v_conservatoria_eleita);
+END;
+ELSE
+BEGIN
+-- nao tendo nenhum pedido pendente, seleccionar uma conservatoria para atender o pedido
+	--dbms_output.put_line('NÃO EXISTIA REGISTO!');
+	
+	SELECT COUNT(NUM_PEDIDO) INTO v_total_pedidos
+	FROM VO_PEDIDOS_REGISTO P
+	WHERE P.ESTADO NOT IN (3, 4, 5, 6)
+	AND P.TIPO_PEDIDO != 'C';
+	
+	v_conservatoria_eleita := 'CRAL';
+	v_total_pedidos:= v_total_pedidos + 1;
+	v_max_margem := 0;
+	
+	FOR rec IN c1
+	LOOP
+		SELECT C.LIMITE_PEDIDOS INTO v_limite_pedidos
+		FROM CONSERVATORIA C
+		WHERE C.CODIGO = rec.v_conservatoria;
+		IF (v_limite_pedidos > 0) THEN
+			v_percentagem_utilizacao := (rec.v_pedidos_conservatoria * 100) / v_total_pedidos;
+			v_margem := (v_limite_pedidos - v_percentagem_utilizacao) / v_limite_pedidos;
+			
+			--dbms_output.put_line(' ');
+			--dbms_output.put_line(' ');
+			--dbms_output.put_line('Percentagem de utilização da conservatória ' || rec.v_conservatoria || ': '|| v_percentagem_utilizacao);
+			--dbms_output.put_line('Margem da conservatória ' || rec.v_conservatoria || ': '|| v_margem);
+			
+			IF(v_margem > v_max_margem) THEN
+				v_max_margem := v_margem;
+				v_conservatoria_eleita := rec.v_conservatoria;
+			END IF;
+		END IF;
+		
+	END LOOP;
+	--dbms_output.put_line(' ');
+	--dbms_output.put_line('CONSERVATÓRIA ELEITA: '|| v_conservatoria_eleita||', com margem ' || v_max_margem);
+END;
+END IF;
+
+dbms_application_info.set_client_info('_ATRIBUI_CONSERVATORIA_PCK_');
+
+UPDATE VO_PEDIDOS_REGISTO
+SET COD_CONSERVATORIA = v_conservatoria_eleita
+WHERE NUM_PEDIDO = p_num_pedido;
+COMMIT;
+
+--dbms_output.put_line('ACTUALIZEI O PEDIDO: '|| p_num_pedido);
+--dbms_output.put_line(' ');
+--dbms_output.put_line(' ');
+--dbms_output.put_line(' ');
+
+END;
+
+END Atribui_Conservatoria_Pck;
+/
+

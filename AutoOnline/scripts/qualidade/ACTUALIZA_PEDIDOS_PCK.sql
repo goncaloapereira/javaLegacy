@@ -1,0 +1,25 @@
+CREATE OR REPLACE PACKAGE Actualiza_Pedidos_Pck AS
+
+PROCEDURE actualiza_pedidos_proc;
+
+END Actualiza_Pedidos_Pck;
+/
+
+CREATE OR REPLACE PACKAGE BODY Actualiza_Pedidos_Pck AS
+
+PROCEDURE actualiza_pedidos_proc
+IS
+BEGIN
+	UPDATE VO_PEDIDOS_REGISTO P
+	SET P.ESTADO = 2, P.COD_CONSERVATORIA = '0107101', P.DATA_PUBLICACAO = SYSDATE + (0.5/24)
+	WHERE TO_CHAR(P.DATA_PEDIDO, 'dd-MM-yyyy') = TO_CHAR(SYSDATE, 'dd-MM-yyyy') AND P.TIPO_PEDIDO != 'C'
+	AND P.ESTADO = 1;
+	
+	UPDATE VO_REF_MB_PEDIDO R
+	SET R.ESTADO = 'Pago', R.DATA_PAGAMENTO = SYSDATE, R.VALOR_PAGO = R.VALOR
+	WHERE R.ESTADO = 'Novo' AND TO_CHAR(R.DATA, 'dd-MM-yyyy') = TO_CHAR(SYSDATE, 'dd-MM-yyyy');
+	
+	COMMIT;
+END;
+END Actualiza_Pedidos_Pck;
+/

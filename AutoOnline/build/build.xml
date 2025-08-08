@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+
+<!DOCTYPE project>
+
+<project name="autoonlineprod" default="all" basedir=".">
+
+<!-- Linha de comando 
+	 ================
+	 ant -buildfile build.xml 
+-->
+
+	<property file="build.properties" />
+	
+    <property name="rootDir"    value="../WebContent" />
+	<property name="srcDir"     value="../src" />
+    <property name="envDir"     value="env" />
+	<property name="tempDir"    value="temp" />
+	<property name="deployDir"  value="deploy" />
+
+	<!-- paths -->
+	<path id="class.path">
+		<pathelement path="${currentenv.classpath}" />
+		<fileset dir="${tempDir}/WEB-INF/lib">
+			<include name="**/*.jar" />
+		</fileset>
+		<fileset dir="${apache.lib.dir}">
+			<include name="**/*.jar" />
+		</fileset>
+	</path>
+	
+	<taskdef resource="net/sf/antcontrib/antcontrib.properties">
+	  <classpath>
+	    <pathelement location="./ant-contrib-0.6.jar"/>
+	  </classpath>
+	</taskdef>
+
+	<target name="setup">
+		<echo message="Defining environment..."/>
+		<input message="Por favor, selecione o ambiente:" addproperty="environment" validargs="dev_nb,dev,qua,prd1,prd2" />
+	</target>
+	
+    <!-- COPY FILES -->
+	<target name="copyFiles">
+
+        <echo message="Copying files..." />
+
+		<copy todir="${tempDir}">
+			<fileset dir="${rootDir}" />
+		</copy>
+		
+		<copy file="${envDir}/${environment}/context.xml" 
+			todir="${tempDir}/META-INF" overwrite="true" />
+		
+		<delete file="${tempDir}/META-INF/MANIFEST.MF" />
+		
+		<copy file="${envDir}/${environment}/autoonline.properties" 
+			todir="${tempDir}/WEB-INF/classes/application/properties" overwrite="true" />
+		
+		<copy file="${srcDir}/novabase/itij/autoonline/log/log4j.properties" 
+			todir="${tempDir}/WEB-INF/classes/novabase/itij/autoonline/log" />
+		
+		<copy todir="${tempDir}/WEB-INF/classes/novabase/itij/autoonline/properties">
+			<fileset dir="${srcDir}/novabase/itij/autoonline/properties" />
+		</copy>
+		
+		<copy todir="${tempDir}/WEB-INF/classes/novabase/itij/autoonline/templates">
+			<fileset dir="${srcDir}/novabase/itij/autoonline/templates" />
+		</copy>
+		
+		<copy file="${srcDir}/displaytag_en_EN.properties" 
+			todir="${tempDir}/WEB-INF/classes" />
+		
+		<copy file="${srcDir}/displaytag.properties" 
+			todir="${tempDir}/WEB-INF/classes" />
+		
+	</target>
+
+    <!-- COMPILE -->
+    <target name="compile">
+
+        <echo message="Compiling..." />
+    	
+     	<javac fork="true" debug="on" classpathref="class.path" srcdir="${srcDir}" deprecation="off" 
+     		destdir="${tempDir}/WEB-INF/classes" memorymaximumsize="256m" target="1.8"/>
+
+    </target>
+
+    <!-- MAKE WAR -->
+    <target name="makeWar">
+
+        <echo message="Making WAR..." />
+
+		<property name="distro-name" value="${app.name}_${app.version}_${environment}" />
+		
+		<replaceregexp byline="true" encoding="ISO-8859-1">
+			<regexp pattern="Manifest-Version.*"/>
+			<substitution expression="Manifest-Version: ${app.version}"/>
+			<fileset dir="${envDir}/${environment}" includes="MANIFEST.MF" />
+		</replaceregexp>
+    	
+    	<jar jarfile="${deployDir}/${distro-name}.war" basedir="${tempDir}" 
+    		manifest="${envDir}/${environment}/MANIFEST.MF" />
+		
+    	<delete includeemptydirs="true">
+    		<fileset dir="${tempDir}" includes="**/*" />
+    	</delete>
+    	
+    </target>
+	
+	<!-- CLEAN -->
+    <target name="clean">
+
+        <echo message="Cleaning..." />
+    	
+    	<delete includeemptydirs="true">
+    		<fileset dir="${tempDir}" includes="**/*" />
+    	</delete>
+
+    </target>
+	
+    <!-- ALL -->
+    <target name="all" depends="setup, clean, copyFiles, compile, makeWar" />
+    
+</project>

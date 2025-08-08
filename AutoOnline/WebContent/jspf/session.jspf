@@ -1,0 +1,9 @@
+<%
+	if(request.getAttribute("sessaoExpirada") != null) {
+%>
+	<script>
+		alert('<%= request.getAttribute("sessaoExpirada") %>');
+	</script>		
+<%		
+	}
+%>

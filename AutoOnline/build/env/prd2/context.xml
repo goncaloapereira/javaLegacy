@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The contents of this file will be loaded for each web application -->
+<Context path="/AutoOnline">
+  <!-- Default set of monitored resources -->
+  <WatchedResource>WEB-INF/web.xml</WatchedResource>
+  <!-- Uncomment this to disable session persistence across Tomcat restarts -->
+  <!--
+    <Manager pathname="" />
+    -->
+  <!-- Uncomment this to enable Comet connection tacking (provides events
+         on session expiration as well as webapp lifecycle) -->
+  <!--
+    <Valve className="org.apache.catalina.valves.CometConnectionManagerValve" />
+    -->
+  <Valve className="org.apache.catalina.authenticator.BasicAuthenticator" disableProxyCaching="false"/>
+  <Resource auth="Container" driverClassName="oracle.jdbc.driver.OracleDriver" maxActive="40" maxIdle="10" maxWait="-1" name="jdbc/AUTO" password="BLHtcm7OIi4VP1234MQr" type="javax.sql.DataSource" url="jdbc:oracle:thin:duaol1_user/user5dua@//10.177.17.94:1521/PRDDUAOL" username="duaol1_user" validationQuery="select 1 from dual"/>
+  <Resource auth="Container" driverClassName="oracle.jdbc.driver.OracleDriver" maxActive="20" maxIdle="10" maxWait="-1" name="jdbc/AUTO_IMS" password="ITIJ1" type="javax.sql.DataSource" url="jdbc:oracle:thin:RAADM1/ITIJ1@//10.0.131.69:1521/RAP" username="RAADM1" validationQuery="select 1 from dual"/>
+  <Resource auth="Container" driverClassName="com.microsoft.sqlserver.jdbc.SQLServerDriver" maxActive="20" maxIdle="10" maxWait="-1" name="jdbc/SQL" password="Ae3JdfZPeBZ0F3Rbn8pw" type="javax.sql.DataSource" url="jdbc:sqlserver://10.0.207.7:10000;databaseName=prdempol" username="EmpOL_IRN_AutOnL_AP" validationQuery="select @@version"/>
+</Context>

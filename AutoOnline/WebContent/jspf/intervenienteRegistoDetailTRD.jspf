@@ -1,0 +1,84 @@
+        <%@page import="application.properties.Constants"%>
+<div class="corpo_coluna">
+      		<fmt:message bundle="${content}" key="interv.name" />
+      		<br />
+          	<span class="label"><%=Apr.value(interveniente.getNome()) %></span>
+        </div>
+      	<div class="corpo_coluna">
+			<fmt:message bundle="${content}" key="interv.nifnipc" />
+			<br />
+          	<span class="label"><%=Apr.value(interveniente.getNif()) %></span>
+        </div>
+        <%if(Constants.DOC_PC!=interveniente.getDocId()){ %>
+	      	<div class="corpo_coluna">
+				<fmt:message bundle="${content}" key="interv.minor" />
+				<br />
+	          	<span class="label">
+	          		<%if(interveniente.getMaiorMenor() != null && interveniente.getMaiorMenor().equals("M")){ %>
+						<fmt:message bundle="${content}" key="interv.no" />
+					<%}else{ %>
+						<fmt:message bundle="${content}" key="interv.yes" />
+					<%} %>
+	          	</span>
+	        </div>
+	    <%} %>
+        
+        <br class="break" /><br />
+        
+      	<div class="corpo_coluna">
+			<fmt:message bundle="${content}" key="interv.address" />
+			<br />
+          	<span class="label"><%=Apr.value(interveniente.getMorada()) %></span>
+        </div>
+      	<div class="corpo_coluna">
+      		<fmt:message bundle="${content}" key="interv.postalcode" />
+      		<br />
+          	<span class="label"><%=Apr.value(interveniente.getCodigoPostal4()) %>-<%=Apr.value(interveniente.getCodigoPostal3()) %></span>
+        </div>
+        <div class="corpo_coluna">
+        	<fmt:message bundle="${content}" key="interv.city" />
+        	<br />
+            <span class="label"><%=Apr.value(interveniente.getLocalidade()) %></span>
+        </div>
+        
+        <br class="break" /><br />
+        
+        <div class="corpo_coluna">
+			<fmt:message bundle="${content}" key="interv.idnumber" />
+			<br />
+          	<span class="label"><%=Apr.value(interveniente.getNumDocId()) %></span>
+        </div>
+      	<div class="corpo_coluna">
+      		<fmt:message bundle="${content}" key="interv.iddoc" />
+      		<br />
+          	<span class="label"><%=interveniente.getDocIdApr() %></span>
+        </div>
+        		
+		<%if( interveniente.getDocId() != null && interveniente.getDocId()==Constants.DOC_PC){ %>
+			<div class="corpo_coluna">
+				<fmt:message bundle="${content}" key="interv.certidaoonline" />
+				<br/>
+				<span class="label">
+					<%if(interveniente.getNumCertidao() == null){
+						out.println(Apr.value(interveniente.getNumCertidao()));
+					}else{
+						out.println("<a href='https://www.portaldaempresa.pt/CVE/Services/CertidaoPermanente/ConsultaCertidao.aspx' target='_blank'>"+Apr.value(interveniente.getNumCertidao())+"</a>");
+					}%>
+				</span>
+			</div>			
+		<%} %>
+		
+		<br class="break"/><br/>
+		
+		<div class="corpo_coluna">
+			<fmt:message bundle="${content}" key="interv.email" />
+			<br/>
+		  	<span class="label"><%=Apr.value(interveniente.getEmail()) %></span>
+		</div>
+		<div class="corpo_coluna">
+		  	<fmt:message bundle="${content}" key="interv.mobilephone" />
+		  	<br/>
+		  	<span class="label"><%=Apr.value(interveniente.getTelefone()) %></span>
+		</div>
+		
+		<div class="breakline2"></div>

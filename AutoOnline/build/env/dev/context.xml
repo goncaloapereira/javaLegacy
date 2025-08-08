@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The contents of this file will be loaded for each web application -->
+<Context path="/AutoOnlineProd" useHttpOnly="true">
+  <!-- Default set of monitored resources -->
+  <WatchedResource>WEB-INF/web.xml</WatchedResource>
+  <!-- Uncomment this to disable session persistence across Tomcat restarts -->
+  <!--
+    <Manager pathname="" />
+    -->
+  <!-- Uncomment this to enable Comet connection tacking (provides events
+         on session expiration as well as webapp lifecycle) -->
+  <!--
+    <Valve className="org.apache.catalina.valves.CometConnectionManagerValve" />
+    -->
+  <Valve className="org.apache.catalina.authenticator.BasicAuthenticator" disableProxyCaching="false"/>
+  
+  <!-- Oracle 11G -->
+  <Resource auth="Container" driverClassName="oracle.jdbc.driver.OracleDriver" 
+	maxActive="40" maxIdle="10" maxWait="-1" 
+	name="jdbc/AUTO" password="1fy6pYYmhQWwMNRS" type="javax.sql.DataSource" 
+	url="jdbc:oracle:thin:@//ccicbdditij01.producao.dgrn.mj.rc:1521/DSVDUAOL" 
+	username="QLDDUAOL1_USER" validationQuery="select 1 from dual"/>
+  <!-- DEV -->
+  <!--username="DSVDUAOL1_USER" password="CcNo8S6uiNZ0PsPFzvep"-->
+  <!-- QLD -->
+  <!--username="QLDDUAOL1_USER" password="1fy6pYYmhQWwMNRS"-->
+  
+    <!-- QLD IMS 11G -->
+	<Resource name="jdbc/AUTO_IMS" auth="Container"
+             type="javax.sql.DataSource" driverClassName="oracle.jdbc.driver.OracleDriver"
+             url="jdbc:oracle:thin:RAADM1/ITIJ1@//10.0.131.67:1521/RAD"
+             username="RAADM1" password="ITIJ1" maxActive="20" maxIdle="10"
+             maxWait="-1" validationQuery="select 1 from dual" />
+
+
+  <Resource auth="Container" driverClassName="com.microsoft.sqlserver.jdbc.SQLServerDriver" 
+	maxActive="20" maxIdle="10" maxWait="-1" 
+	name="jdbc/SQL" password="HN3nMArOReRPR5wM4sx0" type="javax.sql.DataSource" 
+	url="jdbc:sqlserver://10.0.208.69:10000;databaseName=QLDEMPOL" 
+	username="EmpOL_IRN_AutOnL_AP" validationQuery="select @@version"/>
+  <!-- Resource name="jdbc/SQL" auth="Container"
+              type="javax.sql.DataSource" driverClassName="com.microsoft.sqlserver.jdbc.SQLServerDriver"
+              url="jdbc:sqlserver://10.0.208.67:10000;databaseName=DSVEMPOL" 
+              username="EmpOL_IRN_AutOnL_AP" password="MOkHDDrNzzH695nx5Atg" maxActive="20" maxIdle="10"
+              maxWait="-1" validationQuery="select @@version" /-->
+</Context>

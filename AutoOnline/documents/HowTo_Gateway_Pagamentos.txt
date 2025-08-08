@@ -1,0 +1,6 @@
+IP: 10.254.251.12
+Administrator/password
+
+C:\CasaPronta\gatewaypagamentos\web.config
+
+adicionar/alterar as 5 linhas que se pretende.

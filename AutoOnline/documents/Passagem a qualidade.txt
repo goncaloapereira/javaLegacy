@@ -1,0 +1,8 @@
+1. Alterar extensão dos ficheiros autoonline.properties (package application.properties) 
+	e context.xml (META-INF)
+2. Gerar .war
+3. Alterar Base de Dados
+3.1 Correr scripts DATA_APRESNTACAO.sql, ACTUALIZA BD V1.2.sql, INSERT_CONSERVATORIA.sql por esta ordem
+3.2 Correr packages ATRIBUI_CONSERVATORIA_PKG.sql e PEDIDO_PENHORA.PKG.sql
+3.3 Compilar triggers inactivos
+4. Alterar o ficheiro d:/autoonline_docs/emailTemplates/resultado.html

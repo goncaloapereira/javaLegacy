@@ -1,0 +1,42 @@
+			<div class="corpo_coluna">
+	  			Nome/Firma ou Denomina&ccedil;&atilde;o
+	  			<br/>
+	  			<span class="label"><%=Apr.value(representante.getNome()) %></span>
+	  		</div>
+	  		<br class="break"/>
+			<br/>
+			<div class="corpo_coluna">
+				N&ordm; C&eacute;dula Profissional
+	  			<br/>
+	  			<span class="label"><%=Apr.value(representante.getNumDocId()) %></span>
+	  		</div>
+	  		<div class="corpo_coluna">
+			  	Documento de Identifica&ccedil;&atilde;o
+			  	<br/>
+			    <span class="label"><%=representante.getDocIdApr() %></span>
+			</div>
+			<br class="break"/>
+			<br/>
+			<div class="corpo_coluna">
+			  	Data de emissão
+			  	<br/>
+			  	<span class="label"><%=Apr.date(representante.getDataEmissao()) %></span>
+			</div>
+		  	<div class="corpo_coluna">
+			  	Entidade emissora
+			  	<br/>
+			    <span class="label"><%=Apr.value(representante.getEntidadeEmitente()) %></span>
+			</div>
+			<br class="break"/>
+			<br/>
+			<div class="corpo_coluna">
+	  			Email
+	  			<br/>
+	  			<span class="label"><%=Apr.value(representante.getEmail()) %></span>
+	  		</div>
+			<div class="corpo_coluna">
+	  			Telemovel
+	  			<br/>
+	  			<span class="label"><%=Apr.value(representante.getTelefone()) %></span>
+	  		</div>
+	  		<br class="break"/><br/>
